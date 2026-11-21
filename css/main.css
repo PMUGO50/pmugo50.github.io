@@ -1164,7 +1164,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #4e5932;
+  background: #b4ffda;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2396,6 +2396,11 @@ hr {
   .post-body {
     max-width: 100%;
   }
+}
+/* 所有图片居中 */
+.post-body img {
+  display: block !important;
+  margin: 0 auto !important;
 }
 /* 分割线 */
 .post-body hr {
