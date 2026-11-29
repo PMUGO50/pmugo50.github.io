@@ -1,9 +1,9 @@
 ---
-title: 随机游走与去相关
+title: 随机游走与白化
 date: 2026-10-16 14:36:07
 categories: 时间序列处理
 mathjax: true
-description: 随机游走以及对其的差分化
+description: 随机游走以及对强自相关信号的白化
 ---
 
 # 随机游走
@@ -160,19 +160,46 @@ $$
 
 并且不同时间段内的 $r(\Delta t)$ 是相互独立的。在之后的一节，为方便将记 $\mu' = \mu - \sigma^2/2$ 
 
-# 差分化与去相关
+# 强相关信号的白化
 
-对于证券价格，或者信号预测，都希望能够用往常采集到的数据 $y_{n-1}, \cdots, y_{n-l}$ 来在一定程度上推测未来的值，即希望找到两个函数 $f,g$ 使得
+来计算随机游走的自相关系数 $\gamma(l)$ 
 $$
-y_n = f(y_{n-1},\cdots,y_{n-l}) + g(x_n,x_{n-1},\cdots,x_{n-m}) + e_n
+\gamma(l) = \frac{1}{\mathrm{Var}(w_n)} \mathrm{E}\left[\left(\sum_{i=1}^n z_i\Delta t_i\right)\left(\sum_{i=1}^{n-l} z_i\Delta t_i\right)\right] = \frac{\sum_{i=1}^{n-l} \sigma_i^2(\Delta t_i)^2}{\sum_{i=1}^n \sigma_i^2(\Delta t_i)^2}
 $$
-这里 $x_n$ 是每一时刻向系统中加入的新扰动，$e_n$ 则是最终无法用模型解释的残差。函数 $f$ 可以被认为代表了输出 $y_n$ 一种依赖于前值的惯性，函数 $g$ 则代表了扰动带来的影响能够持续一段时间。特别地，当 $f,g$ 都是线性函数且输入输出都足够平稳的时候，上式实际上构成一个线性滤波器
-$$
-y_n = \sum_{k=1}^m a_k y_{n-k} + \sum_{k=0}^q b_k x_{n-k} + e_n
-$$
-这里限定 $\mathrm{E}(x_n) = E(y_n) = 0$ ，如若有非零的期望，直接构造 $y'=y-\mathrm{E}(y)$ 以及 $x'=x-\mathrm{E}(x)$ 即可。判断这个模型优度的一个标准就是 $e_n$ 的相关性。当 $e_n$ 成为一个白噪声时，就意味着模型已经足够好了，这是因为对于一个白噪声而言，已经再也不可能用 $e_{n-1}$ 来预测 $e_n$ 了
+当随机游走已经发生很长时间后，$n \rightarrow \infty$ ，于是 $\forall l, \gamma(l) \rightarrow 1$ ，这意味着随机游走具有很强的时间相关性。或者根据 Wiener-Khinchin 定理，这意味着随机游走的功率谱密度高度集中于直流附近，有非常强的低频分量
 
-用自相关函数来表达，也就是说对于任意 $l$ 都有
+对类似的这种时间强相关信号进行去相关的过程被称为**白化**，它的目的是构造出一个线性系统，使得时间强相关信号经过该系统处理之后成为（或至少接近）白噪声。也就是具有尖锐的自相关函数和平坦的功率谱密度
+
+实际上，对于一个 PSD 的对数始终存在的信号，可以对其进行 Fourier 展开
 $$
-\mathrm{E}\left[ \left( y_n - \sum_{k=1}^m a_k y_{n-k} - \sum_{k=0}^q b_k x_{n-k} \right) \left( y_{n-l} - \sum_{k=1}^m a_k y_{n-l-k} - \sum_{k=0}^q b_k x_{n-l-k} \right) \right] = \sigma_e^2\delta_{l0}
+\ln S(\omega) = \sum_{n=-\infty}^{+\infty} v_n e^{-j\omega n} = v_0 + \sum_{n=-\infty}^{-1} v_n e^{-j\omega n} + \sum_{n=1}^{+\infty} v_n e^{-j\omega n}
 $$
+
+由于 PSD 是功率谱，所以始终是非负实值，这天然保证了对数的存在性。一般可能导致其对数不存在的一个情况是：信号有一个直流分量，或被调制，导致在直流处或者调制频率处出现一个 Dirac 函数。这只要在求 PSD 前先扣除直流分量即可解决
+
+如此一来 $\ln S(\omega)$ 也是实数，按照 Fourier 变换的性质有 $v_{-n} = v_{n}^\ast$ ，所以
+$$
+S(\omega) = e^{v_0} \exp\left[ \sum_{n=1}^{+\infty} v_n e^{-j\omega n} \right] \exp\left[ \sum_{n=1}^{+\infty} v_n^\ast e^{j\omega n} \right]
+$$
+$e^{v_0}$ 作为一个常数，代表了一个平坦的 PSD ，也就是白噪声的情况。所以若是记 $H(\omega) = \exp\left[ \sum_{n=1}^{+\infty} v_n e^{-j\omega n} \right]$ ，那么上式就意味着
+
+{% note primary %}
+
+**Wold 分解**：对于一个 PSD 的对数 $\ln S(\omega)$ 存在，且可以被 Fourier 展开的随机信号，总存在一个线性系统能够将该信号白化，它的传递函数是
+$$
+H^{-1}(\omega) = \exp\left[ -\sum_{n=1}^{+\infty} v_n e^{-j\omega n} \right] \quad,\quad v_n = \frac{1}{2\pi} \int_{-\pi}^\pi \ln S(\omega) e^{j\omega n} \mathrm{d}\omega
+$$
+
+{% endnote %}
+
+时间强相关信号的 PSD 具有低频强、高频弱的特点，对其进行白化的滤波器需要将 PSD 抹平，因而往往具有高通的特点。比如随机游走的白化滤波器显然就是一阶差分
+$$
+\epsilon_n = w_n - w_{n-1} \quad\Rightarrow\quad H^{-1}(\omega) = \frac{W(\omega)}{E(\omega)} = 1-e^{-j\omega}
+$$
+它在两个端点处的幅频响应分别是 $|H^{-1}(0)|^2 = 0$ 以及 $|H^{-1}(\pi)|^2 = 2$ 
+
+对于其它时间强相关的信号，自然也可以通过摆放零极点设计 ARMA 滤波器来对其进行白化。如此一来，一般形式的白化系统可以写为
+$$
+w_n = \sum_{k=1}^p a_p w_{n-p} + \sum_{k=1}^q b_q \epsilon_{n-q} + \epsilon_n
+$$
+这里 $\epsilon_n$ 是对 $w_n$ 白化后得到的白噪声。将上式记为 $w_n = \hat{w}_n + \epsilon_n$ ，于是 $\hat{w}_n$ 是一个利用此前的信息对 $w_n$ 进行的预测，而 $\epsilon_n$ 是一个白噪声，这意味着它已经无法用 $\epsilon_{n-1}$ 来预测。因此白化的意义就在于将能够用于预测的信息剥离出来，并描述为一个系统以备应用，最终剩下的就是完全无法预测的白噪声
