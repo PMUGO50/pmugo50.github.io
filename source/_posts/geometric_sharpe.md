@@ -103,31 +103,12 @@ $$
 
 {% endnote %}
 
-Edgeworth 给出了 Z 统计量的渐近分布，利用同样的思路——即对样本数量 $n$ 做级数展开——也可以得到学生氏统计量的渐近分布
+Edgeworth 给出了 Z 统计量的渐近分布，利用同样的思路——即对样本数量 $n$ 做级数展开——也可以得到学生氏统计量的渐近分布。当然，特征函数将与上式不同，不过在形式上仍然总可以写为 $\varphi(\omega) = r_n(\omega)e^{-\omega^2/2}$ ，因此它的累积生成函数（CGF）就可以写为
 
-## 累积生成函数
-
-累积生成函数（CGF）是特征函数的自然对数 $K(\omega) = \ln \varphi(\omega)$ ，这里 $\varphi(\omega) = \mathrm{E}(e^{-j\omega y}) = \mathcal{F}[p(y)]$ 是特征函数，即概率密度函数 $p(y)$ 的 Fourier变换。将变换进行两次 Taylor 展开，得到
-$$
-K(\omega) = \ln \left[\int_{-\infty}^{+\infty} p(y) e^{-j\omega y}\mathrm{d}y\right] = \ln \left[1 + \sum_{k=1}^\infty \frac{(-j\omega)^k}{k!} \mathrm{E}(z^k) \right] = \sum_{m=1}^\infty \frac{(-1)^{m-1}}{m}\left[\sum_{k=1}^\infty \frac{(-j\omega)^k}{k!} \mathrm{E}(z^k) \right]^m
-$$
-
-CGF 最终展开的系数 $c_k$ 也被称为**累积量**，即
-$$
-K(\omega) = \sum_{k=1}^\infty \frac{c_k}{k!} (-j\omega)^k
-$$
-来考虑比较常用的前四阶累积量，用组合数的方式可以得出它们分别是
-$$
-\begin{aligned}
-& c_1 = \mathrm{E}(y) \quad,\quad c_2 = \mathrm{E}(y^2) - \mathrm{E}(y)^2 \\[6pt]
-& c_3 = \mathrm{E}(y^3) - 3\mathrm{E}(y^2)\mathrm{E}(y) +2\mathrm{E}(y)^3 \quad,\quad c_4 = \mathrm{E}(y^4) - 4\mathrm{E}(y^3)\mathrm{E}(y) - 3\mathrm{E}(y^2)^2 + 12\mathrm{E}(y^2)\mathrm{E}(y)^2 - 6\mathrm{E}(y)^4
-\end{aligned}
-$$
-由于 CLT ，样本均值总会收敛到正态分布。而正如 Edgeworth 展开所表现的，这时它的特征函数表现为 $\varphi(\omega) = r_n(\omega)e^{-\omega^2/2}$ ，那么 CGF 就是
 $$
 K(\omega) = -\frac{\omega^2}{2} + \ln r_n(\omega)
 $$
-要估计它与标准正态分布之间的分布差异，只需要得出 $\ln r_n(\omega)$ 就可以了，而它可以由前几阶累积量进行估计
+采用 CGF 表达的好处在于：将有限样本的近似误差构造成了一个加性小量 $\ln r_n(\omega)$ ，所以要估计学生氏统计量的渐近分布与标准正态分布之间的差异，只需要得出这个小量就可以了，而这可以由前几阶累积量（CGF 的 Taylor 展开系数）来进行估计
 
 # 学生氏估计的渐近分布
 
@@ -169,7 +150,7 @@ $$
 
 ## 特征函数的计算
 
-为了知道 $\mathcal{T}$ 的特征函数，并在 Edgeworth 展开中保留到 $n^{-1}$ ，需要计算 $\mathcal{T}$ 的前四阶原点矩 $\mathrm{E}(\mathcal{T}^k)$ 
+接下来，只要获得累积量，就可以逐阶逼近真实的 CGF ，累积量和原点矩之间的关系在[独立平稳增量下的矩估计](/2026/10/16/moment_est)中给出。因此为了知道 $\mathcal{T}$ 的 CGF ，并在 Edgeworth 展开中保留到 $n^{-1}$ ，需要计算 $\mathcal{T}$ 的前四阶原点矩 $\mathrm{E}(\mathcal{T}^k)$ 
 
 1. 一阶中心矩：这里涉及到 $\mathrm{E}(z_n^3) = \kappa_3n^{-1/2}$ ，计算得到
    $$
@@ -203,7 +184,7 @@ $$
    \mathrm{E}(\mathcal{T}^4) = \left[ 3+\left(24 - 2\kappa_4 + 28\kappa_3^2 \right)n^{-1}\right] + o(n^{-1})
    $$
 
-接下来先计算累积量，然后得到 CGF ，前四阶累积量是
+接下来利用原点矩来计算累积量，然后得到 CGF ，按照[独立平稳增量下的矩估计](/2026/10/16/moment_est)中给出的关系，可以算出
 
 $$
 \begin{aligned}

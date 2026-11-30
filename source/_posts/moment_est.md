@@ -1,6 +1,6 @@
 ---
 title: 独立平稳增量下的矩估计
-date: 2026-11-30 21:25:37
+date: 2026-10-16 21:25:37
 categories: 时间序列处理
 mathjax: true
 description: 独立平稳增量过程以及对这种过程下各阶矩的估计
@@ -10,6 +10,36 @@ description: 独立平稳增量过程以及对这种过程下各阶矩的估计
 
 ## 累积生成函数
 
+累积生成函数（CGF）是随机变量的特征函数的对数，即
+$$
+K(\omega) = \ln \varphi(\omega) = \ln \mathrm{E}[e^{-j\omega x}] = \ln \mathcal{F}[p(x)]
+$$
+相比于特征函数，它的一个方便之处在于：对于独立的变量序列 $\{ x_i \}$ 具有可加性，这只需要令 $x = \sum_{i=1}^n x_i$ ，然后写出
+$$
+K(\omega) = \ln \int_{\mathbb{R}^n} \exp\left(-j\omega \sum_{i=1}^n x_i\right) \prod_{i=1}^n p(x_i) \mathrm{d}x_i = \ln \prod_{i=1}^n \left[ \int_{-\infty}^{+\infty}e^{-j\omega x_i}p(x_i) \mathrm{d}x_i \right] = \sum_{i=1}^n K_i(\omega) 
+$$
+而这里 $K_i(\omega)$ 是 $x_i$ 的 CGF 
+
+CGF 的 Taylor 展开系数被称为**累积量** ，这里记为 $c_k$ ，即
+$$
+K(\omega) = \sum_{k=1}^\infty \frac{c_k}{k!}(-j\omega)^k
+$$
+自然 $c_k$ 也具有可加性。考虑比较常用的前四阶累积量，用组合数的方式可以得出它们分别是
+$$
+\begin{aligned}
+& c_1 = \mathrm{E}(x) \quad,\quad c_2 = \mathrm{E}(x^2) - \mathrm{E}(x)^2 \\[6pt]
+& c_3 = \mathrm{E}(x^3) - 3\mathrm{E}(x^2)\mathrm{E}(x) +2\mathrm{E}(x)^3 \\[6pt]
+& c_4 = \mathrm{E}(x^4) - 4\mathrm{E}(x^3)\mathrm{E}(x) - 3\mathrm{E}(x^2)^2 + 12\mathrm{E}(x^2)\mathrm{E}(x)^2 - 6\mathrm{E}(x)^4
+\end{aligned}
+$$
+另一种记法是将它们全部写成中心矩的形式：
+$$
+\begin{aligned}
+& c_1 = \mathrm{E}(x) \quad,\quad c_2 = \mathrm{E}[(x - \mathrm{E}(x))^2] \\[6pt]
+& c_3 = \mathrm{E}[(x - \mathrm{E}(x))^3] \quad,\quad c_4 = \mathrm{E}[(x - \mathrm{E}(x))^4] - 3\mathrm{E}[(x - \mathrm{E}(x))^2]^2
+\end{aligned}
+$$
+
 ## Lévy 过程
 
 在[随机游走与白化](/2026/10/16/random_walk)中，Wiener 过程在不同时段内的增量 $\Delta x$ 是互相独立的，并且只要时段长度 $\Delta t$ 相同，就始终服从同样的正态分布 $N(\mu\Delta t, \sigma^2\Delta t)$ ；将这一概念进行推广到正态分布之外的情况：
@@ -17,13 +47,13 @@ description: 独立平稳增量过程以及对这种过程下各阶矩的估计
 - 独立性：对于任意 $t_{i_1}<t_{i_2}\leq t_{k_1}<t_{k_2}$ 时刻的一个随机过程增量 $\Delta r_i = r(t_{i_2})-r(t_{i_1}), \Delta r_k = r(t_{k_2})-r(t_{k_1})$ 互相独立
 - 平稳性：增量 $\Delta r$ 的概率分布只取决于时差 $\Delta t$ ，而不取决于具体的时刻
 
-这样的过程（再附带上一些数学上严格化需要的条件）被称为 **Lévy 过程**
+这样的过程（再附带上一些数学上严格化需要的条件）被称为 **Lévy 过程** 
 
 在实际中一般关心的是对于一个特定的 $\Delta t$（比如陀螺仪输出的一秒，或是证券市场中的一天、一周），增量 $\Delta x$ 所具有的统计特性。其中特别地，前四阶矩是最受关注的。为此，首先来看一个特定时刻 $t = \sum_{i=1}^n \Delta t_n$ 下的 CGF
 $$
 K(\omega, t) = \ln \varphi(\omega, t) = \ln \left[ \int_{\mathbb{R}^n} \exp\left(-j\omega \sum_{i=1}^n \Delta x_i\right) \prod_{i=1}^n p(\Delta x_i) \mathrm{d}\Delta x_i\right] = \sum_{i=1}^n \ln \int_{-\infty}^{+\infty} e^{-j\omega \Delta x_i} p(\Delta x_i) \mathrm{d}\Delta x_i = \sum_{i=1}^n K_i(\omega, \Delta t_i)
 $$
-这里 $K_i(\omega, \Delta t_i)$ 是增量 $\Delta x_i$ 的 CGF ，它依赖于 $\Delta t_i$ ；对 CGF 进行 Taylor 展开，其系数就是累积量 $c_k$ ，即
+这里 $K_i(\omega, \Delta t_i)$ 是增量 $\Delta x_i$ 的 CGF ，它依赖于 $\Delta t_i$ ；而累积量 $c_k$ 则是
 $$
 K(\omega,t) = \sum_{k=1}^\infty \frac{c_k(t)}{k!}(-j\omega)^k \quad,\quad c_k(t) = \sum_{i=1}^n c_{k,i}(\Delta t_i)
 $$
@@ -31,7 +61,7 @@ $$
 
 {% note primary %}
 
-**Lévy 过程的累积量**：若 $x(t)$ 是一个Lévy 过程，并且它的第 $k$ 阶累积量 $c_k(t)$ 存在，那么 $c_k(t) = \theta_k t$ ，这里 $\theta_k$ 是一个常数
+**Lévy 过程的累积量**：若 $x(t)$ 是一个 Lévy 过程，并且它的第 $k$ 阶累积量 $c_k(t)$ 存在，那么 $c_k(t) = \theta_k t$ ，这里 $\theta_k$ 是一个常数
 
 {% endnote %}
 
@@ -39,24 +69,16 @@ $$
 
 # 矩估计
 
-## 均值与方差
+## 样本均值
 
-在[学生氏统计量的渐近分布](/2026/10/28/geometric_sharpe)中给出了累积量和各阶矩的关系。现在记 $r_i(\Delta t_i) = \Delta r_i$ ，对于一段时间 $\Delta t_i$ 有
-$$
-\begin{aligned}
-& \theta_1\Delta t_i = \mathrm{E}(r_i) \quad,\quad \theta_2\Delta t_i = \mathrm{E}(r_i^2) - \mathrm{E}(r_i)^2 \\[6pt]
-& \theta_3\Delta t_i = \mathrm{E}(r_i^3) - 3\mathrm{E}(r_i^2)\mathrm{E}(r_i) +2\mathrm{E}(r_i)^3 \\[6pt]
-& \theta_4\Delta t_i = \mathrm{E}(r_i^4) - 4\mathrm{E}(r_i^3)\mathrm{E}(r_i) - 3\mathrm{E}(r_i^2)^2 + 12\mathrm{E}(r_i^2)\mathrm{E}(r_i)^2 - 6\mathrm{E}(r_i)^4
-\end{aligned}
-$$
-更好的记法是将它们全部写成中心矩的形式：
+在 Lévy 过程的假设下，记 $r_i(\Delta t_i) = \Delta x_i$ ，并将前四阶累积量全部写成中心矩的形式，有
 $$
 \begin{aligned}
 & \theta_1\Delta t_i = \mathrm{E}(r_i) \quad,\quad \theta_2\Delta t_i = \mathrm{E}[(r_i - \mathrm{E}(r_i))^2] \\[6pt]
-& \theta_3\Delta t_i = \mathrm{E}[(r_i - \mathrm{E}(r_i))^3] \quad,\quad \theta_4\Delta t_i = \mathrm{E}[(r_i - \mathrm{E}(r_i))^4] - 3\mathrm{E}[(r_i - \mathrm{E}(r_i))^2]
+& \theta_3\Delta t_i = \mathrm{E}[(r_i - \mathrm{E}(r_i))^3] \quad,\quad \theta_4\Delta t_i = \mathrm{E}[(r_i - \mathrm{E}(r_i))^4] - 3\mathrm{E}[(r_i - \mathrm{E}(r_i))^2]^2
 \end{aligned}
 $$
-一阶累积量就是期望，它是容易处理的。和一般的独立同分布样本一样，构造
+首先，一阶累积量就是期望，也是最容易处理的。和一般的独立同分布样本一样，构造
 $$
 \hat{\theta}_1 = \frac{1}{T} \sum_{i=1}^n r_i \quad,\quad T = \sum_{i=1}^n \Delta t_i
 $$
@@ -64,21 +86,83 @@ $$
 $$
 \mathrm{E}(\hat{\theta}_1) = \frac{1}{T} \sum_{i=1}^n \mathrm{E}(r_i) = \theta_1 \quad,\quad \mathrm{Var}(\hat{\theta}_1) = \mathrm{E}[( \hat{\theta}_1 - \theta_1 )^2] = \frac{1}{T^2}\sum_{i=1}^n \mathrm{E}[(r_i - \theta_1\Delta t_i)^2] = \frac{\theta_2}{T}
 $$
-二阶累积量就是方差，它也是相对容易处理的。和一般的独立同分布样本类似，构造
+
+___
+
+更高阶的中心矩估计可以由样本矩来完成，这里记
 $$
-\hat{\theta}_2 = \frac{1}{n-1}\sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^2}{\Delta t_i}
+y_i = r_i - \theta_1\Delta t_i \quad,\quad \bar{y}_i = \hat{\theta}_1\Delta t_i - \theta_1\Delta t_i = \left[\frac{1}{T} \sum_{k=1}^n (r_k - \theta_1\Delta t_k)\right]\Delta t_i = \left(\frac{1}{T} \sum_{k=1}^n y_k\right)\Delta t_i
 $$
-这也是 $\theta_2$ 的无偏估计，为了验证这一点只需直接计算
+那么第 $k$ 阶样本中心矩可以写为
+$$
+b_k = \frac{1}{n} \sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^k}{\Delta t_i} = \frac{1}{n}\sum_{i=1}^n \frac{( y_i - \bar{y}_i)^k}{\Delta t_i}
+$$
+
+## 样本方差
+
+特别地，二阶中心矩就是方差，同时也是二阶累积量。构造估计量为
+$$
+\hat{\theta}_2 = \frac{n}{n-1}b_2 = \frac{1}{n-1}\sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^k}{\Delta t_i}
+$$
+为了验证无偏性，只需要求 $b_2$ 的期望
+$$
+\mathrm{E}(b_2) = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i} \mathrm{E} \left[ ( y_i - \bar{y}_i)^2 \right] = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}\left[ \mathrm{E}(y_i^2) - 2\mathrm{E}(y_i\bar{y}_i) + \mathrm{E}(\bar{y}_i^2) \right]
+$$
+这里有
+
+- $\mathrm{E}(y_i) = \mathrm{E}(\bar{y}_i) = 0$ ，$\mathrm{E}(y_i^2) = \theta_2\Delta t_i$ 
+- 从上面关于 $\hat{\theta}_1$ 的方差可以得到 $\mathrm{E}(\bar{y}_i^2) = \theta_2(\Delta t_i)^2/T$ 
+- 利用 $y_i$ 之间的独立性可以得到 $\mathrm{E}(y_i\bar{y}_i) = \mathrm{E}(y_i^2)\Delta t_i/T$ 
+
+所以将这些结果代入就有
+
+$$
+\mathrm{E}(b_2) = \frac{1}{n} \sum_{i=1}^n \left( \theta_2 - 2\theta_2\frac{\Delta t_i}{T} + \theta_2\frac{\Delta t_i}{T} \right) = \frac{n-1}{n}\theta_2
+$$
+
+这样就有 $\mathrm{E}(\hat{\theta}_2) = \theta_2$ ，也就验证了估计的无偏性
+
+## 三阶中心矩
+
+三阶中心矩也完全等于三阶累积量，所以它的无偏估计自然应当具有如下形式
+$$
+\hat{\theta}_3 = W_3b_3 = \frac{W_3}{n}\sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^3}{\Delta t_i}
+$$
+要做的只是确定系数 $W_3$ ；为此和二阶矩的做法一样，求 $b_3$ 的期望即可
+$$
+\mathrm{E}(b_3) = \frac{1}{n} \sum_{i=1}^n \frac{1}{\Delta t_i} \left[ \mathrm{E}(y_i^3) -3\mathrm{E}(y_i^2\bar{y}_i) +3\mathrm{E}(y_i\bar{y}_i^2) -\mathrm{E}(\bar{y}_i^3) \right]
+$$
+这里自然有 $\mathrm{E}(y_i^3) = \theta_3\Delta t_i$ ，而对于剩下三项，利用独立性分别有
 $$
 \begin{aligned}
-\mathrm{E}(\hat{\theta}_2) &= \frac{1}{n-1}\sum_{i=1}^n \frac{1}{\Delta t_i} \mathrm{E}\left\{ \left[ ( r_i - \theta_1\Delta t_i ) - ( \hat{\theta}_1\Delta t_i - \theta_1\Delta t_i ) \right]^2 \right\} \\[12pt]
-&= \frac{1}{n-1}\left\{ \sum_{i=1}^n \frac{1}{\Delta t_i}\mathrm{E}\left[ ( r_i - \theta_1\Delta t_i )^2 \right] - \frac{2}{T}\sum_{i=1}^n\mathrm{E}\left[ ( r_i - \theta_1\Delta t_i )^2 \right] + T\mathrm{E}[( \hat{\theta}_1 - \theta_1 )^2] \right\}
+& \mathrm{E}(y_i^2\bar{y}_i) = \frac{1}{T} \sum_{k=1}^n \mathrm{E}(y_i^2 y_k)\Delta t_i = \frac{1}{T}\mathrm{E}(y_i^3)\Delta t_i = \theta_3\frac{(\Delta t_i)^2}{T} \\[12pt]
+& \mathrm{E}(y_i\bar{y}_i^2) = \frac{1}{T^2} \sum_{k,k'=1}^n \mathrm{E}(y_i y_k y_{k'})(\Delta t_i)^2 = \frac{1}{T^2}\mathrm{E}(y_i^3)(\Delta t_i)^2 = \theta_3\frac{(\Delta t_i)^3}{T^2} \\[12pt]
+& \mathrm{E}(\bar{y}_i^3) = \frac{1}{T^3} \sum_{i,k,k'=1}^n \mathrm{E}(y_i y_k y_{k'})(\Delta t_i)^3 = \frac{1}{T^3} \sum_{k=1}^n \mathrm{E}(y_k^3)(\Delta t_i)^3 = \theta_3\frac{(\Delta t_i)^3}{T^2}
 \end{aligned}
 $$
-代入 $\mathrm{E}[( \hat{\theta}_1 - \theta_1 )^2] = \theta_2/T$ 即可得到
+代入得到
 $$
-\mathrm{E}(\hat{\theta}_2) = \frac{1}{n-1}\left( n\theta_2 - 2\theta_2 + \theta_2 \right) = \theta_2
+\mathrm{E}(b_3) = \frac{1}{n}\left[ n - 3 + 2\sum_{i=1}^n \left(\frac{\Delta t_i}{T}\right)^2 \right]\theta_3
+$$
+那么为了满足 $\mathrm{E}(\hat{\theta}_3) = \theta_3$ ，就得到 $W_3$ 的表达式，也就得到
+$$
+\hat{\theta}_3 = \frac{n}{n - 3 + 2\sum_{i=1}^n (\Delta t_i/T)^2}b_3 = \frac{1}{n - 3 + 2\sum_{i=1}^n (\Delta t_i/T)^2}\sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^3}{\Delta t_i}
 $$
 
+## 四阶中心矩
 
-## 偏度
+和前三阶都不同，四阶中心矩表示为 $\mathrm{E}[(r_i - \mathrm{E}(r_i))^4] = \theta_4 \Delta t_i + 3\theta_2^2 (\Delta t_i)^2$ ，这里有非线性项，意味着对于方差较大的 Lévy 过程，四阶中心矩随时间间隔的增加会呈现比线性速度更快的增长
+
+可以想来，为了估计四阶中心矩，只有 $b_4$ 是不够的，因为对它求期望之后一定会包含 $\theta_2^2$ ；所以势必还需要 $b_2^2$ 的参与才能获得最终的无偏估计。不过首先来求 $\mathrm{E}(b_4)$ ，它显然是
+$$
+\mathrm{E}(b_4) = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i} \left[ \mathrm{E}(y_i^4) -4\mathrm{E}(y_i^3\bar{y}_i) +6\mathrm{E}(y_i^2\bar{y}_i^2) -4\mathrm{E}(y_i\bar{y}_i^3) +\mathrm{E}(\bar{y}_i^4) \right]
+$$
+同样利用独立性，得到结果是
+$$
+\begin{aligned}
+\mathrm{E}(b_4) &= \frac{1}{n}\sum_{i=1}^n \left(\frac{1}{\Delta t_i} - \frac{4}{T} + 6\frac{\Delta t_i}{T^2} -4\frac{(\Delta t_i)^2}{T^3} + \frac{(\Delta t_i)^3}{T^4}\right)\mathrm{E}(y_i^4) \\[12pt]
+&+ \frac{1}{n}\sum_{i=1}^n \left(6\frac{\Delta t_i}{T^2} -12\frac{(\Delta t_i)^2}{T^3} \right)\mathrm{E}(y_i^2)\sum_{k\neq i} \mathrm{E}(y_k^2) + \frac{1}{n}\sum_{i=1}^n \frac{3(\Delta t_i)^3}{T^4} \sum_{k=1}^n \sum_{k'\neq k} \mathrm{E}(y_k^2)\mathrm{E}(y_{k'}^2)
+\end{aligned}
+$$
+ 也即
+
