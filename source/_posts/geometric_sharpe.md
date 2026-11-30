@@ -119,8 +119,8 @@ $$
 来考虑比较常用的前四阶累积量，用组合数的方式可以得出它们分别是
 $$
 \begin{aligned}
-& c_1 = E(y) \quad,\quad c_2 = E(y^2) - E(y)^2 \\[6pt]
-& c_3 = E(y^3) - 3E(y^2)E(y) +2E(y)^3 \quad,\quad c_4 = E(y^4) - 4E(y^3)E(y) - 3E(y^2)^2 + 12E(y^2)E(y)^2 - 6E(y)^4
+& c_1 = \mathrm{E}(y) \quad,\quad c_2 = \mathrm{E}(y^2) - \mathrm{E}(y)^2 \\[6pt]
+& c_3 = \mathrm{E}(y^3) - 3\mathrm{E}(y^2)\mathrm{E}(y) +2\mathrm{E}(y)^3 \quad,\quad c_4 = \mathrm{E}(y^4) - 4\mathrm{E}(y^3)\mathrm{E}(y) - 3\mathrm{E}(y^2)^2 + 12\mathrm{E}(y^2)\mathrm{E}(y)^2 - 6\mathrm{E}(y)^4
 \end{aligned}
 $$
 由于 CLT ，样本均值总会收敛到正态分布。而正如 Edgeworth 展开所表现的，这时它的特征函数表现为 $\varphi(\omega) = r_n(\omega)e^{-\omega^2/2}$ ，那么 CGF 就是
