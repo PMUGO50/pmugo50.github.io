@@ -1164,7 +1164,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #7db1ff;
+  background: #778f8c;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2456,7 +2456,7 @@ hr {
 /* 提示框（基础） */
 .post-body .note,
 .note {
-  border-radius: 6px;
+  border-radius: 2px;
   padding: 12px 16px;
 }
 .post-body .note .note-title,
