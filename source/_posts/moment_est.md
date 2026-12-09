@@ -93,10 +93,12 @@ ___
 $$
 y_i = r_i - \theta_1\Delta t_i \quad,\quad \bar{y}_i = \hat{\theta}_1\Delta t_i - \theta_1\Delta t_i = \left[\frac{1}{T} \sum_{k=1}^n (r_k - \theta_1\Delta t_k)\right]\Delta t_i = \left(\frac{1}{T} \sum_{k=1}^n y_k\right)\Delta t_i
 $$
-那么第 $k$ 阶样本中心矩可以写为
+由于 $\theta_1\Delta t_i = \mathrm{E}(r_i)$ ，所以实际上也就有 $y_i = r_i - \mathrm{E}(r_i)$ ；此时第 $k$ 阶样本中心矩可以写为
 $$
 b_k = \frac{1}{n} \sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^k}{\Delta t_i} = \frac{1}{n}\sum_{i=1}^n \frac{( y_i - \bar{y}_i)^k}{\Delta t_i}
 $$
+
+___
 
 ## 样本方差
 
@@ -135,25 +137,35 @@ $$
 这里自然有 $\mathrm{E}(y_i^3) = \theta_3\Delta t_i$ ，而对于剩下三项，利用独立性分别有
 $$
 \begin{aligned}
-& \mathrm{E}(y_i^2\bar{y}_i) = \frac{1}{T} \sum_{k=1}^n \mathrm{E}(y_i^2 y_k)\Delta t_i = \frac{1}{T}\mathrm{E}(y_i^3)\Delta t_i = \theta_3\frac{(\Delta t_i)^2}{T} \\[12pt]
-& \mathrm{E}(y_i\bar{y}_i^2) = \frac{1}{T^2} \sum_{k,k'=1}^n \mathrm{E}(y_i y_k y_{k'})(\Delta t_i)^2 = \frac{1}{T^2}\mathrm{E}(y_i^3)(\Delta t_i)^2 = \theta_3\frac{(\Delta t_i)^3}{T^2} \\[12pt]
+& \mathrm{E}(y_i^2\bar{y}_i) = \frac{1}{T} \sum_{k=1}^n \mathrm{E}(y_i^2 y_k)\Delta t_i = \frac{1}{T}\mathrm{E}(y_i^3)\Delta t_i = \theta_3\frac{(\Delta t_i)^2}{T} \\[8pt]
+& \mathrm{E}(y_i\bar{y}_i^2) = \frac{1}{T^2} \sum_{k,k'=1}^n \mathrm{E}(y_i y_k y_{k'})(\Delta t_i)^2 = \frac{1}{T^2}\mathrm{E}(y_i^3)(\Delta t_i)^2 = \theta_3\frac{(\Delta t_i)^3}{T^2} \\[8pt]
 & \mathrm{E}(\bar{y}_i^3) = \frac{1}{T^3} \sum_{i,k,k'=1}^n \mathrm{E}(y_i y_k y_{k'})(\Delta t_i)^3 = \frac{1}{T^3} \sum_{k=1}^n \mathrm{E}(y_k^3)(\Delta t_i)^3 = \theta_3\frac{(\Delta t_i)^3}{T^2}
 \end{aligned}
 $$
 代入得到
 $$
-\mathrm{E}(b_3) = \frac{1}{n}\left[ n - 3 + 2\sum_{i=1}^n \left(\frac{\Delta t_i}{T}\right)^2 \right]\theta_3
+\mathrm{E}(b_3) = \frac{1}{n}\left[ n - 3 + 2\sum_{i=1}^n \left(\frac{\Delta t_i}{T}\right)^2 \right]\theta_3 = \left[ 1 - \frac{3}{n} + \frac{2}{n}\sum_{i=1}^n \left(\frac{\Delta t_i}{T}\right)^2 \right]\theta_3
 $$
-那么为了满足 $\mathrm{E}(\hat{\theta}_3) = \theta_3$ ，就得到 $W_3$ 的表达式，也就得到
+那么为了满足 $\mathrm{E}(\hat{\theta}_3) = \theta_3$ ，就得到 $W_3$ 的表达式，也就得到严格的无偏估计
 $$
 \hat{\theta}_3 = \frac{n}{n - 3 + 2\sum_{i=1}^n (\Delta t_i/T)^2}b_3 = \frac{1}{n - 3 + 2\sum_{i=1}^n (\Delta t_i/T)^2}\sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^3}{\Delta t_i}
 $$
+
+___
+
+不过由于 $\Delta t_i$ 的量级在 $T/n$ ，所以 $\sum_{i=1}^n (\Delta t_i/T)^2$ 的量级在 $1/n$ ；因此如果实际操作中 $n$ 比较大的话，那么就有 $\mathrm{E}(b_3) = [1 - 3/n + o(n^{-1})]\theta_3$ ，如此一来，忽略高阶小量之后，可以将下式作为相合并且近似无偏的估计量
+$$
+\hat{\theta}_3' = \frac{n}{n-3} b_3 = \frac{1}{n - 3}\sum_{i=1}^n \frac{( r_i - \hat{\theta}_1\Delta t_i )^3}{\Delta t_i}
+$$
+此时偏差 $\mathrm{E}(\hat{\theta}_3') - \theta_3$ 被控制到 $o(n^{-1})$ ，即最多 $1/n^2$ 的量级
+
+___
 
 ## 四阶中心矩
 
 和前三阶都不同，四阶中心矩表示为 $\mathrm{E}[(r_i - \mathrm{E}(r_i))^4] = \theta_4 \Delta t_i + 3\theta_2^2 (\Delta t_i)^2$ ，这里有非线性项，意味着对于方差较大的 Lévy 过程，四阶中心矩随时间间隔的增加会呈现比线性速度更快的增长
 
-可以想来，为了估计四阶中心矩，只有 $b_4$ 是不够的，因为对它求期望之后一定会包含 $\theta_2^2$ ；所以势必还需要 $b_2^2$ 的参与才能获得最终的无偏估计。不过首先来求 $\mathrm{E}(b_4)$ ，它显然是
+不过为了估计四阶中心矩，仍然可以从 $b_4$ 出发，来求它的期望
 $$
 \mathrm{E}(b_4) = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i} \left[ \mathrm{E}(y_i^4) -4\mathrm{E}(y_i^3\bar{y}_i) +6\mathrm{E}(y_i^2\bar{y}_i^2) -4\mathrm{E}(y_i\bar{y}_i^3) +\mathrm{E}(\bar{y}_i^4) \right]
 $$
@@ -164,5 +176,34 @@ $$
 &+ \frac{1}{n}\sum_{i=1}^n \left(6\frac{\Delta t_i}{T^2} -12\frac{(\Delta t_i)^2}{T^3} \right)\mathrm{E}(y_i^2)\sum_{k\neq i} \mathrm{E}(y_k^2) + \frac{1}{n}\sum_{i=1}^n \frac{3(\Delta t_i)^3}{T^4} \sum_{k=1}^n \sum_{k'\neq k} \mathrm{E}(y_k^2)\mathrm{E}(y_{k'}^2)
 \end{aligned}
 $$
- 也即
-
+代入 $\mathrm{E}(y_i^4) = \theta_4 \Delta t_i + 3\theta_2^2 (\Delta t_i)^2$ ，以及 $\mathrm{E}(y_i^2) = \theta_2\Delta t_i$ ，并考虑到 $\sum_{k\neq i} \Delta t_k = T- \Delta t_i$ ，那么上式成为
+$$
+\begin{aligned}
+\mathrm{E}(b_4) &= \frac{1}{n}\sum_{i=1}^n \left(\frac{1}{\Delta t_i} - \frac{4}{T} + 6\frac{\Delta t_i}{T^2} -4\frac{(\Delta t_i)^2}{T^3} + \frac{(\Delta t_i)^3}{T^4}\right)\left[\theta_4 \Delta t_i + 3\theta_2^2 (\Delta t_i)^2 \right] \\[12pt]
+&+ \frac{1}{n}\sum_{i=1}^n \left(6\frac{\Delta t_i}{T^2} -12\frac{(\Delta t_i)^2}{T^3} \right)\theta_2^2\Delta t_i(T-\Delta t_i) + \frac{1}{n}\sum_{i=1}^n \frac{3(\Delta t_i)^3}{T^4} \sum_{k=1}^n \theta_2^2\Delta t_k(T-\Delta t_k)
+\end{aligned}
+$$
+自然，上式可以继续合并下去。不过从实用的角度出发，和对三阶矩的估计一样，可以将偏差控制到 $o(n^{-1})$ ，并对上式进行近似简化。为此，只需找出式中的 $o(n^{-1})$ 小量即可，它们普遍具有这样的形式：
+$$
+\frac{\theta_4}{n}\sum_{i=1}^n \left( \frac{\Delta t_i}{T} \right)^m \quad\mathrm{or}\quad \frac{\theta_2T}{n}\sum_{i=1}^n \left( \frac{\Delta t_i}{T} \right)^m \quad,\quad m \geq 2
+$$
+如此一来，省去这些项后，就得到
+$$
+\mathrm{E}(b_4) = \left[1 - \frac{4}{n} + o(n^{-1}) \right]\theta_4 + 3T\left[ \frac{1}{n} + o(n^{-1}) \right]\theta_2^2
+$$
+由于它仍然依赖 $\theta_2^2$ ，所以需要继续计算 $\mathrm{E}(\hat{\theta}_2^2)$ ，它是
+$$
+\begin{aligned}
+\mathrm{E}(\hat{\theta}_2^2) &= \frac{1}{n^2}\sum_{i,k=1}^n \frac{1}{\Delta t_i\Delta t_k} \mathrm{E} \left[ ( y_i - \bar{y}_i)^2( y_k - \bar{y}_k)^2 \right] \\[12pt]
+&= \frac{1}{n^2}\sum_{i,k=1}^n \frac{1}{\Delta t_i\Delta t_k} \mathrm{E}\left[ (y_i^2 y_k^2) - 4(y_i\bar{y}_iy_k^2) + 2(\bar{y}_i^2 y_k^2) + 4(y_i\bar{y}_i\bar{y}_ky_k)  - 4(\bar{y}_i^2\bar{y}_ky_k) + (\bar{y}_i^2 \bar{y}_k^2) \right]
+\end{aligned}
+$$
+这里利用了指标 $i,k$ 在求和中完全等价的特性。再利用独立性，可以分别得出
+$$
+\begin{aligned}
+& \mathrm{E}(y_i\bar{y}_iy_k^2) = \frac{\Delta t_i}{T}\mathrm{E}(y_i^2y_k^2) \quad,\quad \mathrm{E}(\bar{y}_i^2 y_k^2) = \left(\frac{\Delta t_i}{T}\right)^2\mathrm{E}(y_i^2y_k^2) \\[8pt]
+& \mathrm{E}(y_i\bar{y}_i\bar{y}_ky_k) = C_2^1 \frac{\Delta t_i\Delta t_k}{T^2}\mathrm{E}(y_i^2y_k^2) = 2\frac{\Delta t_i\Delta t_k}{T^2}\mathrm{E}(y_i^2y_k^2) \\[8pt]
+& \mathrm{E}(\bar{y}_i^2\bar{y}_ky_k) = C_3^1 \frac{(\Delta t_i)^2\Delta t_k}{T^3}\sum_{i'=1}^n \mathrm{E}(y_{i'}^2y_k^2) = 3\frac{(\Delta t_i)^2\Delta t_k}{T^3}\sum_{i'=1}^n \mathrm{E}(y_{i'}^2y_k^2) \\[8pt]
+& \mathrm{E}(\bar{y}_i^2 \bar{y}_k^2) = C_4^2 \frac{(\Delta t_i)^2(\Delta t_k)^2}{T^4}\sum_{i',k'=1}^n \mathrm{E}(y_{i'}^2y_{k'}^2) = 6\frac{(\Delta t_i)^2(\Delta t_k)^2}{T^4}\sum_{i',k'=1}^n \mathrm{E}(y_{i'}^2y_{k'}^2)
+\end{aligned}
+$$
