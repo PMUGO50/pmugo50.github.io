@@ -67,7 +67,7 @@ $$
 
 由于累积量直接正比于过程的持续时间，所以先估计累积量，再用累积量得到各阶矩是比较合理的做法
 
-# 矩的无偏估计
+# 矩估计
 
 ## 样本均值
 
@@ -89,44 +89,56 @@ $$
 \mathrm{E}(\hat{\theta}_1) = \frac{1}{T} \sum_{i=1}^n \mathrm{E}(r_i) = \theta_1
 $$
 
+当然它也是相合的
+
 ## 记号约定
 
 对于更高阶的累积量，由于实际中 $\theta_1\Delta t_i = \mathrm{E}(r_i)$ 是未知的，所以一般由高阶样本矩进行估计，即
 
 $$
-m_k = \frac{1}{n}\sum_{i=1}^n (r_i - \hat{\theta}_1\Delta t_i)^k = \frac{1}{n}\sum_{i=1}^n (y_i - \bar{y}_i)^k
+m_k = \frac{1}{n}\sum_{i=1}^n \left(\frac{r_i - \hat{\theta}_1\Delta t_i}{\Delta t_i}\right)^k = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}(y_i - \bar{y}_i)^k
 $$
 这里 $\bar{y}_i = \hat{\theta}_1\Delta t_i - \theta_1\Delta t_i$ ，也即
 $$
 \bar{y}_i = \hat{\theta}_1\Delta t_i - \mathrm{E}(r_i) = \frac{1}{T}\sum_{k=1}^n [r_k - \mathrm{E}(r_k)]\Delta t_i = \left(\frac{1}{T} \sum_{k=1}^n y_k \right)\Delta t_i
 $$
 
-同时定义时间间隔在不同幂次下的和 $T_k$ 为
+同时定义一个无量纲量
 $$
-T_k = \sum_{i=1}^n (\Delta t_i)^k
+\eta_k = \frac{1}{T^k}\sum_{i=1}^n (\Delta t_i)^k
 $$
-这里可以来估计一下各阶 $T_k$ 的量级。一般来说 $\Delta t_i/T = O(1/n)$ ，那么 $T_k = O(T^k/n^{k-1})$ 
+这里可以来估计一下各阶 $\eta_k$ 的量级。一般来说 $\Delta t_i/T = O(1/n)$ ，那么 $\eta_k = O(n^{-k})$ 
 
 ## 样本方差
 
 接下来是二阶累积量，它也就是方差。为了构造无偏估计量，只需要求 $m_2$ 的期望
 $$
-\mathrm{E}(m_2) = \frac{1}{n}\sum_{i=1}^n \mathrm{E} \left[ ( y_i - \bar{y}_i)^2 \right] = \frac{1}{n}\sum_{i=1}^n \left[ \mathrm{E}(y_i^2) - 2\mathrm{E}(y_i\bar{y}_i) + \mathrm{E}(\bar{y}_i^2) \right]
+\mathrm{E}(m_2) = \frac{1}{n}\sum_{i=1}^n \mathrm{E} \frac{1}{\Delta t_i}\left[ ( y_i - \bar{y}_i)^2 \right] = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}\left[ \mathrm{E}(y_i^2) - 2\mathrm{E}(y_i\bar{y}_i) + \mathrm{E}(\bar{y}_i^2) \right]
 $$
 这里 $\mathrm{E}(y_i^2) = \theta_2\Delta t_i$ ；利用 $y_i$ 之间的独立性，还可以得到 $\mathrm{E}(y_i\bar{y}_i) = \theta_2 (\Delta t_i)^2/T$ 以及 $\mathrm{E}(\bar{y}_i^2) = \theta_2(\Delta t_i)^2/T$ ，所以
 $$
-\mathrm{E}(m_2) = \frac{1}{n} \left[ T - \frac{1}{T}\sum_{i=1}^n (\Delta t_i)^2 \right]\theta_2
+\mathrm{E}(m_2) = \frac{1}{n} \left( n - 1 \right)\theta_2
 $$
-因此二阶累积量的无偏估计为
+因此二阶累积量的无偏估计也具有简单的形式，并且也同样是相合估计
 $$
-\hat{\theta}_2 = \frac{n}{T-T_2/T}m_2
+\hat{\theta}_2 = \frac{n}{n-1}m_2
 $$
+
+{% note primary %}
+
+**Lévy 过程下的样本均值与方差**：记 $\{r_i(\Delta t_i)\}$ 是一个 Lévy 过程，那么对于给定的时间间隔 $\Delta t$ ，期望和方差的无偏相合估计量分别是
+$$
+\bar{r} = \left(\frac{1}{T} \sum_{i=1}^n r_i\right)\Delta t \quad,\quad s^2 = \left(\frac{n}{n-1}m_2\right)\Delta t
+$$
+这里 $T = \sum_{i=1}^n \Delta t_i$ 是采样总时长，$m_2 = (1/n)\sum_{i=1}^n (r_i - \bar{r}\Delta t_i)^2/\Delta t_i$ 是二阶样本矩
+
+{% endnote %}
 
 ## 三阶累积量
 
-和二阶累积量一样，为了构造三阶累积量的无偏估计，只需要求 $m_3$ 的期望
+三阶累积量正是三阶中心矩。和二阶累积量一样，为了构造三阶累积量的无偏估计，只需要求 $m_3$ 的期望
 $$
-\mathrm{E}(m_3) = \frac{1}{n}\sum_{i=1}^n \mathrm{E} \left[ ( y_i - \bar{y}_i)^3 \right] = \frac{1}{n} \sum_{i=1}^n \left[ \mathrm{E}(y_i^3) -3\mathrm{E}(y_i^2\bar{y}_i) +3\mathrm{E}(y_i\bar{y}_i^2) -\mathrm{E}(\bar{y}_i^3) \right]
+\mathrm{E}(m_3) = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}\mathrm{E} \left[ ( y_i - \bar{y}_i)^3 \right] = \frac{1}{n} \sum_{i=1}^n \frac{1}{\Delta t_i}\left[ \mathrm{E}(y_i^3) -3\mathrm{E}(y_i^2\bar{y}_i) +3\mathrm{E}(y_i\bar{y}_i^2) -\mathrm{E}(\bar{y}_i^3) \right]
 $$
 这里自然有 $\mathrm{E}(y_i^3) = \theta_3\Delta t_i$ ，而对于剩下三项，利用独立性分别有
 $$
@@ -138,90 +150,59 @@ $$
 $$
 代入得到
 $$
-\mathrm{E}(m_3) = \frac{1}{n}\left[ T - \frac{3}{T}\sum_{i=1}^n (\Delta t_i)^2 + \frac{2}{T^2}\sum_{i=1}^n (\Delta t_i)^3 \right]\theta_3
+\mathrm{E}(m_3) = \frac{1}{n}\left[ n - 3 + \frac{2}{T^2}\sum_{i=1}^n (\Delta t_i)^2 \right]\theta_3
 $$
-那么无偏估计就是
+那么三阶累积量的无偏估计是
 $$
-\hat{\theta}_3 = \frac{n}{T - 3T_2/T + 2T_3/T^2}m_3 = \frac{1}{T - 3T_2/T + 2T_3/T^2}\sum_{i=1}^n ( r_i - \hat{\theta}_1\Delta t_i )^3
+\hat{\theta}_3 = \frac{n}{n-3+2\eta_2}m_3 \approx \frac{n}{n-3}m_3
 $$
 
-对于样本量 $n$ 较大的情况，$T_2/T = O(T/n)$ ，而 $T_3/T^2 = O(T/n^2)$ ；高阶的 $T_3$ 带来的修正很小，但是却会耗费计算资源，因此在能够容忍 $O(T/n^2)$ 量级的偏差情况下，可以将上式写为
-$$
-\hat{\theta}_3 = \frac{n}{T - 3T_2/T}m_3 + O(T/n^2)
-$$
-并将没有用 $O$ 记号，而是显式表示的部分作为近似的无偏估计量
-
+对于样本量 $n$ 较大的情况，$\eta_2 = O(n^{-2})$ ，因而上式中约等号带来的偏差量级在 $O(n^{-2})$ 
 ## 四阶累积量
 
-和前三阶都不同，四阶中心矩表示为 $\theta_4 \Delta t_i = \mathrm{E}(y_i^4) - 3\theta_2^2 (\Delta t_i)^2$ ，这里有非线性项。不过为了得到无偏估计，仍然可以从 $m_4$ 出发，来求它的期望
+四阶累积量并不等于四阶中心矩，然而可以看出，它正是超额峰度定义的分子部分。仍然可以从 $m_4$ 出发，来求它的期望
 
 $$
-\mathrm{E}(m_4) = \frac{1}{n}\sum_{i=1}^n \left[ \mathrm{E}(y_i^4) -4\mathrm{E}(y_i^3\bar{y}_i) +6\mathrm{E}(y_i^2\bar{y}_i^2) -4\mathrm{E}(y_i\bar{y}_i^3) +\mathrm{E}(\bar{y}_i^4) \right]
+\mathrm{E}(m_4) = \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}\left[ \mathrm{E}(y_i^4) -4\mathrm{E}(y_i^3\bar{y}_i) +6\mathrm{E}(y_i^2\bar{y}_i^2) -4\mathrm{E}(y_i\bar{y}_i^3) +\mathrm{E}(\bar{y}_i^4) \right]
 $$
 同样利用独立性，得到结果是
 $$
 \begin{aligned}
-\mathrm{E}(m_4) &= \frac{1}{n}\sum_{i=1}^n \left(1 - 4\frac{\Delta t_i}{T} + 6\frac{(\Delta t_i)^2}{T^2} -4\frac{(\Delta t_i)^3}{T^3} + \frac{(\Delta t_i)^4}{T^4}\right)\mathrm{E}(y_i^4) \\[12pt]
-&+ \frac{1}{n}\sum_{i=1}^n \left[6\frac{(\Delta t_i)^2}{T^2} -12\frac{(\Delta t_i)^3}{T^3} \right]\mathrm{E}(y_i^2)\sum_{k\neq i} \mathrm{E}(y_k^2) + \frac{1}{n}\sum_{i=1}^n 3\frac{(\Delta t_i)^4}{T^4} \sum_{k=1}^n \sum_{k'\neq k} \mathrm{E}(y_k^2)\mathrm{E}(y_{k'}^2)
+\mathrm{E}(m_4) &= \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}\left(1 - 4\frac{\Delta t_i}{T} + 6\frac{(\Delta t_i)^2}{T^2} -4\frac{(\Delta t_i)^3}{T^3} + \frac{(\Delta t_i)^4}{T^4}\right)\mathrm{E}(y_i^4) \\[8pt]
+&+ \frac{1}{n}\sum_{i=1}^n \frac{1}{\Delta t_i}\left[6\frac{(\Delta t_i)^2}{T^2} -12\frac{(\Delta t_i)^3}{T^3} \right]\mathrm{E}(y_i^2)\sum_{k\neq i} \mathrm{E}(y_k^2) \\[8pt]
+&+ \frac{1}{n}\sum_{i=1}^n 3\frac{1}{\Delta t_i}\frac{(\Delta t_i)^4}{T^4} \sum_{k=1}^n \sum_{k'\neq k} \mathrm{E}(y_k^2)\mathrm{E}(y_{k'}^2)
 \end{aligned}
 $$
 代入 $\mathrm{E}(y_i^4) = \theta_4 \Delta t_i + 3\theta_2^2 (\Delta t_i)^2$ ，以及 $\mathrm{E}(y_i^2) = \theta_2\Delta t_i$ ，并考虑到 $\sum_{k\neq i} \Delta t_k = T- \Delta t_i$ ，那么上式成为
 $$
 \begin{aligned}
-\mathrm{E}(m_4) &= \frac{1}{n}\sum_{i=1}^n \left(1 - 4\frac{\Delta t_i}{T} + 6\frac{(\Delta t_i)^2}{T^2} -4\frac{(\Delta t_i)^3}{T^3} + \frac{(\Delta t_i)^4}{T^4}\right)\left[\theta_4 \Delta t_i + 3\theta_2^2 (\Delta t_i)^2 \right] \\[12pt]
-&+ \frac{1}{n}\sum_{i=1}^n \left[6\frac{(\Delta t_i)^2}{T^2} -12\frac{(\Delta t_i)^3}{T^3} \right]\theta_2^2\Delta t_i(T-\Delta t_i) + \frac{1}{n}\sum_{i=1}^n 3\frac{(\Delta t_i)^4}{T^4} \sum_{k=1}^n \theta_2^2\Delta t_k(T-\Delta t_k)
+\mathrm{E}(m_4) &= \frac{1}{n}\sum_{i=1}^n \left(1 - 4\frac{\Delta t_i}{T} + 6\frac{(\Delta t_i)^2}{T^2} -4\frac{(\Delta t_i)^3}{T^3} + \frac{(\Delta t_i)^4}{T^4}\right)\left(\theta_4  + 3\theta_2^2 \Delta t_i \right) \\[12pt]
+&+ \frac{6}{n}\sum_{i=1}^n \left[\frac{(\Delta t_i)^2}{T^2} -2\frac{(\Delta t_i)^3}{T^3} \right]\theta_2^2(T-\Delta t_i) + \frac{3}{n}\sum_{i=1}^n \frac{(\Delta t_i)^3}{T^4} \sum_{k=1}^n \theta_2^2\Delta t_k(T-\Delta t_k)
 \end{aligned}
 $$
 上式可以化简写为
 $$
-\mathrm{E}(m_4) = \frac{1}{n}\left\{ \left( T - 4\frac{T_2}{T} + 6\frac{T_3}{T^2} - 4\frac{T_4}{T^3} + \frac{T_5}{T^4} \right)\theta_4 + 3\left[ T_2 - 2\frac{T_3}{T} + \frac{T_4}{T^2} + \left( \frac{T_6}{T^4} - \frac{T_4T_2}{T^4} \right) \right]\theta_2^2 \right\}
+\mathrm{E}(m_4) = \frac{1}{n}\left\{ \left( n - 4 + 6\eta_2 - 4\eta_3 + \eta_4 \right)\theta_4 + 3T\left[ 1 - 2\eta_2 + \eta_3 + \left( \eta_5 - \eta_2\eta_3 \right) \right]\theta_2^2 \right\}
 $$
-由于式中含有 $\theta_2^2$ ，所以还需要一个估计量。当然这里采用 $m_2^2$ ，它的期望是
-$$
-\begin{aligned}
-\mathrm{E}(m_2^2) &= \frac{1}{n^2}\sum_{i,k=1}^n \mathrm{E} \left[ ( y_i - \bar{y}_i)^2( y_k - \bar{y}_k)^2 \right]
-\end{aligned}
-$$
-当 $i = k$ 时，它就是 $\mathrm{E}(m_4)/n$ ，所以考虑 $i \neq k$ 的情况，也就是说
-$$
-\mathrm{E}(m_2^2) - \frac{1}{n}\mathrm{E}(m_4) = \frac{2}{n^2}\sum_{i=1}^n\sum_{k\neq i} \mathrm{E}\left[ (y_i^2 y_k^2) - 2(y_i\bar{y}_iy_k^2) + 2(\bar{y}_i^2 y_k^2) + 4(y_i\bar{y}_i\bar{y}_ky_k)  - 2(\bar{y}_i^2\bar{y}_ky_k) + (\bar{y}_i^2 \bar{y}_k^2) \right]
-$$
-这里系数 $2$ 是利用了指标 $i,k$ 在求和中完全等价的特性。再利用独立性，可以得出 $\mathrm{E}(y_i^2y_k^2) = \theta_2^2\Delta t_i \Delta t_k$ ，以及
-$$
-\begin{aligned}
-& \mathrm{E}(y_i\bar{y}_iy_k^2) = \frac{\Delta t_i}{T}\mathrm{E}(y_i^2y_k^2) = \frac{1}{T}\theta_2^2(\Delta t_i)^2 \Delta t_k \\[8pt]
-& \mathrm{E}(\bar{y}_i^2 y_k^2) = \left(\frac{\Delta t_i}{T}\right)^2\mathrm{E}(y_i^2y_k^2) = \frac{1}{T^2}\theta_2^2(\Delta t_i)^3 \Delta t_k \\[8pt]
-& \mathrm{E}(y_i\bar{y}_i\bar{y}_ky_k) = C_2^1 \frac{\Delta t_i\Delta t_k}{T^2}\mathrm{E}(y_i^2y_k^2) = \frac{2}{T^2}\theta_2^2(\Delta t_i)^2 (\Delta t_k)^2 \\[8pt]
-& \mathrm{E}(\bar{y}_i^2\bar{y}_ky_k) = C_3^1 \frac{(\Delta t_i)^2\Delta t_k}{T^3}\sum_{i'=1}^n \mathrm{E}(y_{i'}^2y_k^2) = \frac{3}{T^3}[\theta_4\Delta t_k + \theta_2^2 \Delta t_k(T+2\Delta t_k)](\Delta t_i)^2\Delta t_k \\[8pt]
-& \mathrm{E}(\bar{y}_i^2 \bar{y}_k^2) = C_4^2 \frac{(\Delta t_i)^2(\Delta t_k)^2}{T^4}\sum_{i',k'=1}^n \mathrm{E}(y_{i'}^2y_{k'}^2) = \frac{6}{T^4}[\theta_4 T + \theta_2^2 (2T^2+T_2)](\Delta t_i)^2(\Delta t_k)^2
-\end{aligned}
-$$
-代入，就得到
-$$
-\mathrm{E}(m_2^2) - \frac{1}{n}\mathrm{E}(m_4) = \frac{2}{n^2} \left( T^2 - 3T_2 + 4\frac{T_3}{T} - 2\frac{8T_4-7T_2^2}{T^2} + 12\frac{T_5-T_2T_3}{T^3} + 6\frac{T_2(T_4-T_2^2)}{T^4} \right)\theta_2^2
-$$
-这样，由上式可以得到 $\theta_2^2$ 的无偏估计，再代入 $\mathrm{E}(m_4)$ 中即可得到四阶累积量 $\theta_4$ 的无偏估计
+由于式中含有 $\theta_2^2$ ，所以如果要获得严格的无偏估计，就还需要一个估计量，这个估计量可以选为 $m_2^2$ ，然后通过解一个二元方程组得到无偏估计量
 
-不过对于 $n$ 较大的情况，和三阶累积量一样，可以省去表达式中的高阶 $T_k$ ，只保留到 $O(T/n)$ 以及 $O(T^2/n^2)$ ，这样就留下
+然而，严格的无偏估计是不必要的，因为通过“四阶累积量和样本方差的估计值”来计算超额峰度的过程是非线性的，因而即使获得了无偏估计，按照[样本矩函数的渐近分布](/2026/11/20/delta_method) 中的二阶 Delta 方法，超额峰度也一样不一定是无偏的。所以不妨直接给出
 $$
-\begin{aligned}
-& \mathrm{E}(m_4) = \frac{1}{n}\left[ \left( T - 4\frac{T_2}{T} + O(T/n^2) \right)\theta_4 + 3\left( T_2 - 2\frac{T_3}{T} + O(T^2/n^2) \right)\theta_2^2 \right] \\[8pt]
-& \mathrm{E}(m_2^2) - \frac{1}{n}\mathrm{E}(m_4) = \frac{2}{n^2}\left( T^2 - 3T_2 + 4\frac{T_3}{T} + O(T^2/n^2) \right)\theta_2^2
-\end{aligned}
+\hat{\theta}_4 \approx \frac{n}{n-4}\left( m_4 - 3\frac{T}{n} m_2^2\right)
 $$
-如此一来，$\theta_2^2$ 和 $\theta_4$ 的无偏估计分别可以写为
-$$
-\begin{aligned}
-& \widehat{\theta_2^2} = \frac{n}{2(T^2 - 3T_2 + 4T_3/T)} \left( nm_2^2 - m_4\right) + O(T^2/n^2) \\[8pt]
-& \hat{\theta}_4 = \frac{n}{T-4T_2/T} \left[ \left( 1 - \frac{3T_2/2 - T_3/T}{T^2 - 3T_2 + 4T_3/T} \right) m_4 - \frac{3T_2/2 - T_3/T}{T^2 - 3T_2 + 4T_3/T} n m_2 \right] + O\left( \max\{T/n, T^2/n^2\} \right)
-\end{aligned}
-$$
+所以最后约定
 
-## 单位时间中心矩的估计
+{% note info %}
 
-对于给定的一段时间 $\Delta t$ ，前三阶中心矩都是累积量本身，四阶累积量实际上正好是超额峰度的组成部分
+**Lévy 过程下的偏度与峰度**：记 $\{r_i(\Delta t_i)\}$ 是一个 Lévy 过程，那么对于给定的时间间隔 $\Delta t$ ，偏度和超额峰度的估计量分别是
+$$
+\hat{\kappa}_3 = \frac{1}{s^3}\left(\frac{n}{n-3}m_3\right)\Delta t \quad,\quad \hat{\kappa}_{4,\mathrm{Ex}} = \frac{1}{s^4}\left[ \frac{n}{n-4}\left( m_4 - 3\frac{T}{n} m_2^2\right) \right]\Delta t
+$$
+这里 $m_k = (1/n)\sum_{i=1}^n (r_i - \bar{r}\Delta t_i)^k/\Delta t_i$ 是 $k$ 阶样本矩，$\bar{r},s^2$ 分别是样本均值和方差
 
-- 期望、方差的估计值正是 $\bar{r} = \hat{\theta}_1\Delta t$ ，$s^2 = \hat{\theta}_2\Delta t$ ，
-- 偏度的估计值是 $\hat{\kappa}_3 = (\hat{\theta}_3 / \hat{\theta}_2^{3/2})(\Delta t_i)^{-1/2}$ 
-- 超额峰度的估计值是 $\hat{\kappa}_{4,\mathrm{Ex}} = (\hat{\theta}_4/\widehat{\theta_2^2})(\Delta t_i)^{-1}$ 
+{% endnote %}
+
+从上面的算式中不难看出，由于 $s \propto \sqrt{\Delta t}$ ，因而 $\hat{\kappa}_3 \propto (\Delta t)^{-1/2}$ ，而 $\hat{\kappa}_{4,\mathrm{Ex}} \propto (\Delta t)^{-1}$ 
+
+也就是说在 Lévy 过程假设下，随着给定间隔 $\Delta t$ 的增加，偏度特性和超额峰度特性都会被逐渐抹平，这从 CLT 的角度不难理解。反之，随着 $\Delta t$ 的减小，概率分布却将会有明显偏态和厚尾特征
 
