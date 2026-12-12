@@ -185,7 +185,7 @@ $e^{v_0}$ 作为一个常数，代表了一个平坦的 PSD ，也就是白噪�
 
 {% note primary %}
 
-**Wold 分解**：对于一个 PSD 的对数 $\ln S(\omega)$ 存在，且可以被 Fourier 展开的随机信号，总存在一个线性系统能够将该信号白化，它的传递函数是
+**Wold 表示**：对于一个 PSD 的对数 $\ln S(\omega)$ 存在，且可以被 Fourier 展开的随机信号，总存在一个线性系统能够将该信号白化，它的传递函数是
 $$
 H^{-1}(\omega) = \exp\left[ -\sum_{n=1}^{+\infty} v_n e^{-j\omega n} \right] \quad,\quad v_n = \frac{1}{2\pi} \int_{-\pi}^\pi \ln S(\omega) e^{j\omega n} \mathrm{d}\omega
 $$
