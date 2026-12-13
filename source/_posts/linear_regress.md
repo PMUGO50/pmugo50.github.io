@@ -171,5 +171,3 @@ $$
 3. 如果 $F(\mathcal{T}) \geq 1-\alpha\%/2$ 或者 $F(\mathcal{T}) \leq \alpha\%/2$，那么就可以断言：原假设只有 $\alpha \%$ 的可能显著成立；因而有 $1-\alpha\%$ 的把握认为 $\beta_k \neq 0$ ，即该线性解释关系确实存在
 
 {% endnote %}
-
-## 单变量情况
