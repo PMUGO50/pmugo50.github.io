@@ -93,6 +93,10 @@
 .note.primary
   background-color: #edf2f8
   border-left-color: #64748b
+  color: #3b3c52f0
+
+  p, li, strong, em, span
+    color: inherit
 
   > i
     color: #64748b
@@ -107,55 +111,59 @@
 /* 提示框（info） */
 .post-body .note.info,
 .note.info
-  background-color: #faf6fc
-  border-left-color: #a386a8
+  background-color: #ebf5f1
+  border-left-color: #357d64
+  color: #1c4033
+
+  p, li, strong, em, span
+    color: inherit
 
   > i
-    color: #a386a8
+    color: #357d64
 
 .post-body .note.info::before,
 .post-body .note.info::after,
 .note.info::before,
 .note.info::after
-  background-color: #faf6fc
-  border-left-color: #a386a8
+  background-color: #ebf5f1
+  border-left-color: #357d64
 
 /* 提示框（warning） */
 .post-body .note.warning,
 .note.warning
-  background-color: #f8f8ed
-  border-left-color: #fdc519
+  background-color: #fcf5eb
+  border-left-color: #b0751a
+  color: #59390b
+
+  p, li, strong, em, span
+    color: inherit
 
   > i
-    color: #fdc519
+    color: #b0751a
 
 .post-body .note.warning::before,
 .post-body .note.warning::after,
 .note.warning::before,
 .note.warning::after
   background-color: #f8f8ed
-  border-left-color: #fdc519
+  border-left-color: #b0751a
 
 /* 提示框（danger） */
 .post-body .note.danger,
 .note.danger
-  background-color: #fcf6f7
-  border-left-color: #a8868d
+  background-color: #f9f0f0
+  border-left-color: #9e3e3e
+  color: #4a1c1c
+
+  p, li, strong, em, span
+    color: inherit
 
   > i
-    color: #a8868d
+    color: #9e3e3e
 
 .post-body .note.danger::before,
 .post-body .note.danger::after,
 .note.danger::before,
 .note.danger::after
-  background-color: #fcf6f7
-  border-left-color: #a8868d
-
-.post-body .note,
-.note
-  color: #3b3c52f0
-
-  // 段落、列表、加粗都要跟随
-  p, li, strong, em, span
-    color: inherit
+  background-color: #f9f0f0
+  border-left-color: #9e3e3e

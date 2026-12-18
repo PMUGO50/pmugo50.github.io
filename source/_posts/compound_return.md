@@ -30,7 +30,7 @@ $ r_n $ 也被称作**对数收益率**。当长期持有时 $ N\rightarrow\inft
 $$
 R_\mathrm{Daily} = e^{ \mu} - 1 \quad,\quad  \mu = \mathrm{E}[\ln(1+R)]
 $$
-这表明要靠长期持有证券获利，需要满足 $\mu=\mathrm{E}[\ln(1+R)]>0 $ 
+这表明要靠长期持有证券获利，需要满足 $\mu=\mathrm{E}[\ln(1+R)]>0$  
 
 {% endnote %}
 
@@ -42,7 +42,7 @@ $$
 $$
 \mathrm{E}[\ln(1+R)] \leq \ln[1+\mathrm{E}(R)]
 $$
-因而 $ \mathrm{E}(R)>0 $ 并不能保证长期获利，因为它只保证了不等号右侧的部分大于零
+因而 $\mathrm{E}(R)>0$ 并不能保证长期获利，因为它只保证了不等号右侧的部分大于零
 
 {% endnote %}
 
