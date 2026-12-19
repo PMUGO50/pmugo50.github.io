@@ -1164,7 +1164,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #778f8c;
+  background: #ffff21;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2470,6 +2470,19 @@ hr {
 .note.primary {
   background-color: #edf2f8;
   border-left-color: #64748b;
+  color: rgba(59,60,82,0.941);
+}
+.post-body .note.primary p,
+.note.primary p,
+.post-body .note.primary li,
+.note.primary li,
+.post-body .note.primary strong,
+.note.primary strong,
+.post-body .note.primary em,
+.note.primary em,
+.post-body .note.primary span,
+.note.primary span {
+  color: inherit;
 }
 .post-body .note.primary > i,
 .note.primary > i {
@@ -2485,67 +2498,90 @@ hr {
 /* 提示框（info） */
 .post-body .note.info,
 .note.info {
-  background-color: #faf6fc;
-  border-left-color: #a386a8;
+  background-color: #ebf5f1;
+  border-left-color: #357d64;
+  color: #293f37;
+}
+.post-body .note.info p,
+.note.info p,
+.post-body .note.info li,
+.note.info li,
+.post-body .note.info strong,
+.note.info strong,
+.post-body .note.info em,
+.note.info em,
+.post-body .note.info span,
+.note.info span {
+  color: inherit;
 }
 .post-body .note.info > i,
 .note.info > i {
-  color: #a386a8;
+  color: #357d64;
 }
 .post-body .note.info::before,
 .post-body .note.info::after,
 .note.info::before,
 .note.info::after {
-  background-color: #faf6fc;
-  border-left-color: #a386a8;
+  background-color: #ebf5f1;
+  border-left-color: #357d64;
 }
 /* 提示框（warning） */
 .post-body .note.warning,
 .note.warning {
-  background-color: #f8f8ed;
-  border-left-color: #fdc519;
+  background-color: #fcf5eb;
+  border-left-color: #b0751a;
+  color: #463c2e;
+}
+.post-body .note.warning p,
+.note.warning p,
+.post-body .note.warning li,
+.note.warning li,
+.post-body .note.warning strong,
+.note.warning strong,
+.post-body .note.warning em,
+.note.warning em,
+.post-body .note.warning span,
+.note.warning span {
+  color: inherit;
 }
 .post-body .note.warning > i,
 .note.warning > i {
-  color: #fdc519;
+  color: #b0751a;
 }
 .post-body .note.warning::before,
 .post-body .note.warning::after,
 .note.warning::before,
 .note.warning::after {
   background-color: #f8f8ed;
-  border-left-color: #fdc519;
+  border-left-color: #b0751a;
 }
 /* 提示框（danger） */
 .post-body .note.danger,
 .note.danger {
-  background-color: #fcf6f7;
-  border-left-color: #a8868d;
+  background-color: #f9f0f0;
+  border-left-color: #9e3e3e;
+  color: #412b2b;
+}
+.post-body .note.danger p,
+.note.danger p,
+.post-body .note.danger li,
+.note.danger li,
+.post-body .note.danger strong,
+.note.danger strong,
+.post-body .note.danger em,
+.note.danger em,
+.post-body .note.danger span,
+.note.danger span {
+  color: inherit;
 }
 .post-body .note.danger > i,
 .note.danger > i {
-  color: #a8868d;
+  color: #9e3e3e;
 }
 .post-body .note.danger::before,
 .post-body .note.danger::after,
 .note.danger::before,
 .note.danger::after {
-  background-color: #fcf6f7;
-  border-left-color: #a8868d;
-}
-.post-body .note,
-.note {
-  color: rgba(59,60,82,0.941);
-}
-.post-body .note p,
-.note p,
-.post-body .note li,
-.note li,
-.post-body .note strong,
-.note strong,
-.post-body .note em,
-.note em,
-.post-body .note span,
-.note span {
-  color: inherit;
+  background-color: #f9f0f0;
+  border-left-color: #9e3e3e;
 }
