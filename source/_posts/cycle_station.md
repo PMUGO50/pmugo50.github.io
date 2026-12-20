@@ -8,9 +8,7 @@ description: 经历LTI系统和确定性调制之后的随机过程的平稳性�
 
 # 调制
 
-对于一个给定系统的输出，总的噪声可能来源于两方面：信源自身的噪声，以及信道（传输系统）的噪声。对于后者，只要它的 PSD 不是完全平坦，那么就可以找到 PSD 最小的那个频率，并将信源发出的信号调制到这个频率的载波上，最后在信池处进行锁定放大，这样就对传输系统的噪声构成了抑制作用
-
-在实际中，传输系统噪声的 PSD 往往在总体上具有 $1/f$ 或者 $1/f^2$ 的形状，是典型的红噪声。因此通过施加调制将信号搬移到高频区域，可以规避此类噪声的影响。于是剩下的就是信源的噪声 $a(t)$ ，这是一个随机过程
+基于各式各样的原因，在许多系统中都会对信源发出的信号施加调制。尤其是对低频信号，会将其通过调制搬移到高频再传输。不过信源除了发出有效的低频信号，很多时候也会难以避免地携带噪声。将信源发出的噪声记为 $a(t)$ ，这是一个随机过程
 
 假定系统是线性定常（LTI）的，噪声经过调制以及系统之后，到达信池时写为 $v(t)$ ；并以幅度调制为例，记周期性的调制信号是 $m(t)$ ，它的基频是 $\omega_m$ ，那么就有
 $$
@@ -76,7 +74,7 @@ $$
 
 ## 循环统计量
 
-正如上面所表现的，一般的循环平稳过程的期望和自协方差总可以写为三角级数的形式
+正如上面所表现的，一般的广义循环平稳过程的期望和自协方差总可以写为三角级数的形式
 $$
 \mu(t) = \sum_{k=-\infty}^{+\infty} \mu_k e^{jk\omega_m t} \quad,\quad \Gamma(\tau, t) = \sum_{k=-\infty}^{+\infty} \Gamma_k(\tau) e^{jk\omega_m t}
 $$
@@ -93,3 +91,31 @@ $$
 这里 $S_k(\omega)$ 则被称为**循环功率谱密度** 
 
 # 锁定放大
+
+锁定放大的过程表述为
+$$
+d(t) = [\sin(\omega_m t + \varphi)v(t)] \ast f(t) = \int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)v(\xi) f(t-\xi) \mathrm{d}\xi
+$$
+这里 $\varphi$ 是解调相位，函数 $f$ 是低通滤波器的核函数。式中的 $\sin(\omega_m t + \varphi)v(t)$ 仍然是一个以 $2\pi/\omega_m$ 为循环周期的广义循环平稳过程；而锁定放大的滤波带宽都是远小于 $\omega_m$ 的，所以 $d(t)$ 基本可以被视为一个一般的广义平稳过程
+
+来看它的期望
+$$
+\begin{aligned}
+\mathrm{E}[d(t)] &= \int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)\mathrm{E}[v(\xi)] f(t-\xi) \mathrm{d}\xi \\[8pt]
+&= \frac{1}{2j}\sum_{k=-\infty}^{+\infty} \mu_k \int_{-\infty}^{+\infty} \left[e^{j[(k+1)\omega_m \xi + \varphi]} - e^{j[(k-1)\omega_m \xi - \varphi]} \right] f(t-\xi) \mathrm{d}\xi
+\end{aligned}
+$$
+几乎完全一样地，只需要 $\xi \leftarrow t-\xi$ ；另外，由于滤波带宽远小于 $\omega_m$ ，因此上式只需要保留直流分量即可，这给出
+$$
+\mathrm{E}[d(t)] = \frac{1}{2j} \left( e^{j\varphi}\mu_{-1} - e^{-j\varphi}\mu_1 \right)F(0) = F(0)\mathrm{Im}(e^{-j\varphi}\mu_1)
+$$
+这里函数 $F$ 是低通滤波器的频域传递函数，即 $h$ 的 Fourier 变换（一般设计滤波器时都会令 $F(0) = 1$ ）。式中的第二个等号利用了实信号 Fourier 系数的特性 $\mu_{-k} = \mu_k^\ast$ 
+
+以及它的自协方差 $\Gamma_d(\tau) =\mathrm{E}[d(t)d(t-\tau)] - \mathrm{E}[d(t)]^2$ ，来计算
+$$
+\begin{aligned}
+\mathrm{E}[d(t)d(t-\tau)] &= \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)\sin(\omega_m \xi' + \varphi)\mathrm{E}[v(\xi)v(\xi')] f(t-\xi)f(t-\tau-\xi) \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
+&= -\frac{1}{4}\int_{-\infty}^{+\infty} \left[e^{j[\omega_m (\xi+\xi')+2\varphi]} + e^{-j[\omega_m (\xi+\xi')+2\varphi]} - e^{j\omega_m (\xi-\xi')} - e^{-j\omega_m (\xi-\xi')} \right] \\[8pt]
+&\quad\quad\quad \cdot \left[ \Gamma(\xi-\xi', \xi) + \mu(\xi)\mu(\xi') \right]f(t-\xi)f(t-\tau-\xi) \mathrm{d}\xi\mathrm{d}\xi'
+\end{aligned}
+$$
