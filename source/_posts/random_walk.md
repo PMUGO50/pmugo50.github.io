@@ -1,5 +1,5 @@
 ---
-title: 随机游走与白化
+title: 随机游走与白化滤波
 date: 2026-10-16 14:36:07
 categories: 时间序列处理
 mathjax: true

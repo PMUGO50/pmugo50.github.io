@@ -1,5 +1,5 @@
 ---
-title: 学生氏统计量的渐近分布
+title: 非正态样本学生氏统计量的渐近分布
 date: 2026-10-28 12:15:40
 categories: 时间序列处理
 mathjax: true

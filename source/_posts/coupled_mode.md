@@ -1,5 +1,5 @@
 ---
-title: 振幅缓变近似：时域耦合方程
+title: 采用振幅缓变近似得到的时域耦合方程
 date: 2026-03-25 13:57:29
 categories: 光和电磁的描述
 mathjax: true

@@ -1,5 +1,5 @@
 ---
-title: 器件的散射矩阵
+title: 使用散射矩阵对器件的简单描述
 date: 2025-09-20 09:01:01
 categories: 光和电磁的描述
 mathjax: true

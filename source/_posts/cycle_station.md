@@ -48,17 +48,17 @@ $$
 将其中的 $\mathrm{E}[v(t)v(t-\tau)]$ 展开写为
 $$
 \begin{aligned}
-\mathrm{E}[v(t)v(t-\tau)] &= \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \mathrm{E}[a(\xi)a(\xi')]m(\xi)m(\xi') h(t-\xi)h(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
-&= \sum_{k,k'=-\infty}^{+\infty} \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} [C(\xi' - \xi) + \mu^2] M_kM_{k'} h(t-\xi)h(t-\tau-\xi') e^{j\omega_m(k\xi+k'\xi')} \mathrm{d}\xi\mathrm{d}\xi'
+\mathrm{E}[v(t)v(t-\tau)] &= \iint_{\mathbb{R}^2} \mathrm{E}[a(\xi)a(\xi')]m(\xi)m(\xi') h(t-\xi)h(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
+&= \sum_{k,k'=-\infty}^{+\infty} \iint_{\mathbb{R}^2} [C(\xi' - \xi) + \mu^2] M_kM_{k'} h(t-\xi)h(t-\tau-\xi') e^{j\omega_m(k\xi+k'\xi')} \mathrm{d}\xi\mathrm{d}\xi'
 \end{aligned}
 $$
 同样地，令 $\xi \leftarrow t -\xi$ ，$\xi' \leftarrow t-\xi'$ ，这之后再令 $\eta = \xi-\xi'$ ，那么
 $$
-\mathrm{E}[v(t)v(t-\tau)] = \sum_{k,k'=-\infty}^{+\infty} M_kM_{k'} e^{j(k+k')\omega_m t} \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} [C(\eta) + \mu^2] h(\xi)h(\xi-\eta-\tau) e^{-j\omega_m[(k+k')\xi-k'\eta]} \mathrm{d}\xi\mathrm{d}\eta
+\mathrm{E}[v(t)v(t-\tau)] = \sum_{k,k'=-\infty}^{+\infty} M_kM_{k'} e^{j(k+k')\omega_m t} \iint_{\mathbb{R}^2} [C(\eta) + \mu^2] h(\xi)h(\xi-\eta-\tau) e^{-j\omega_m[(k+k')\xi-k'\eta]} \mathrm{d}\xi\mathrm{d}\eta
 $$
 其中
 $$
-\mu^2 \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} h(\xi)h(\xi-\eta-\tau) e^{-j\omega_m[(k+k')\xi-k'\eta]} \mathrm{d}\xi\mathrm{d}\eta = \mu^2 H(k\omega_m)H(k'\omega_m) e^{-jk'\omega_m\tau}
+\mu^2 \iint_{\mathbb{R}^2} h(\xi)h(\xi-\eta-\tau) e^{-j\omega_m[(k+k')\xi-k'\eta]} \mathrm{d}\xi\mathrm{d}\eta = \mu^2 H(k\omega_m)H(k'\omega_m) e^{-jk'\omega_m\tau}
 $$
 因此这一项对 $k,k'$ 求和完之后完全与 $\mathrm{E}[v(t)]\mathrm{E}[v(t-\tau)]$ 相等，最终
 $$
@@ -92,11 +92,13 @@ $$
 
 # 锁定放大
 
+## 解调后的期望
+
 锁定放大的过程表述为
 $$
 d(t) = [\sin(\omega_m t + \varphi)v(t)] \ast f(t) = \int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)v(\xi) f(t-\xi) \mathrm{d}\xi
 $$
-这里 $\varphi$ 是解调相位，函数 $f$ 是低通滤波器的核函数。式中的 $\sin(\omega_m t + \varphi)v(t)$ 仍然是一个以 $2\pi/\omega_m$ 为循环周期的广义循环平稳过程；而锁定放大的滤波带宽都是远小于 $\omega_m$ 的，所以 $d(t)$ 基本可以被视为一个一般的广义平稳过程
+这里 $\varphi$ 是正弦本振信号的解调相位，函数 $f$ 是低通滤波器的核函数。式中的 $\sin(\omega_m t + \varphi)v(t)$ 仍然是一个以 $2\pi/\omega_m$ 为循环周期的广义循环平稳过程；而锁定放大的滤波带宽都是远小于 $\omega_m$ 的，所以 $d(t)$ 基本可以被视为一个一般的广义平稳过程
 
 来看它的期望
 $$
@@ -105,29 +107,46 @@ $$
 &= \frac{1}{2j}\sum_{k=-\infty}^{+\infty} \mu_k \int_{-\infty}^{+\infty} \left[e^{j[(k+1)\omega_m \xi + \varphi]} - e^{j[(k-1)\omega_m \xi - \varphi]} \right] f(t-\xi) \mathrm{d}\xi
 \end{aligned}
 $$
-几乎完全一样地，只需要 $\xi \leftarrow t-\xi$ ；另外，由于滤波带宽远小于 $\omega_m$ ，因此上式只需要保留直流分量即可，这给出
+几乎完全一样地，只需要 $\xi \leftarrow t-\xi$ ，上式成为
 $$
-\mathrm{E}[d(t)] = \frac{1}{2j} \left( e^{j\varphi}\mu_{-1} - e^{-j\varphi}\mu_1 \right)F(0) = F(0)\mathrm{Im}(e^{-j\varphi}\mu_1)
+\mathrm{E}[d(t)] = \frac{1}{2j}\sum_{k=-\infty}^{+\infty} \mu_k \int_{-\infty}^{+\infty} \left[e^{j[(k+1)\omega_m (t-\xi) + \varphi]} - e^{j[(k-1)\omega_m (t-\xi) - \varphi]} \right] f(\xi) \mathrm{d}\xi
 $$
-这里函数 $F$ 是低通滤波器的频域传递函数，即 $h$ 的 Fourier 变换（一般设计滤波器时都会令 $F(0) = 1$ ）。式中的第二个等号利用了实信号 Fourier 系数的特性 $\mu_{-k} = \mu_k^\ast$ 
+对 $\xi$ 的积分实际上给出核函数 $f$ 的 Fourier 变换，即频域传递函数 $F$ 。由于锁定放大的滤波带宽远小于 $\omega_m$ ，因此分别只保留 $k+1=0$ 和 $k-1=0$ 的分量即可，这样一来就有
 
-以及它的自协方差 $\Gamma_d(\tau) =\mathrm{E}[d(t)d(t-\tau)] - \mathrm{E}[d(t)]^2$ ，来计算
+{% note primary %}
+
+**循环平稳过程锁定放大之后的期望**：记 $v(t)$ 是一个广义循环平稳过程，循环基频为 $\omega_m$ ，各阶循环期望为 $\mu_k$ ；采用基频进行锁定放大后的结果记为 $d(t)$ ，那么
+$$
+\mathrm{E}[d(t)] = F(0)\mathrm{Im}(e^{-j\varphi}\mu_1)
+$$
+这里 $F$ 是锁定放大过程中低通滤波的频域传递函数，$\varphi$ 是正弦本振的解调相位
+
+{% endnote %}
+
+这里式中利用了实信号 Fourier 系数的特性 $\mu_{-k} = \mu_k^\ast$ 
+
+## 解调后的自协方差
+
+锁定放大后的自协方差 $\mathrm{Cov}(d,\tau) =\mathrm{E}[d(t)d(t-\tau)] - \mathrm{E}[d(t)]^2$ ，来计算
 $$
 \begin{aligned}
-\mathrm{E}[d(t)d(t-\tau)] &= \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)\sin(\omega_m \xi' + \varphi)\mathrm{E}[v(\xi)v(\xi')] f(t-\xi)f(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
-&= -\frac{1}{4}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \left[e^{j[\omega_m (\xi+\xi')+2\varphi]} + e^{-j[\omega_m (\xi+\xi')+2\varphi]} - e^{j\omega_m (\xi-\xi')} - e^{-j\omega_m (\xi-\xi')} \right] \\[8pt]
+\mathrm{E}[d(t)d(t-\tau)] &= \iint_{\mathbb{R}^2} \sin(\omega_m \xi + \varphi)\sin(\omega_m \xi' + \varphi)\mathrm{E}[v(\xi)v(\xi')] f(t-\xi)f(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
+&= -\frac{1}{4}\iint_{\mathbb{R}^2} \left[e^{j[\omega_m (\xi+\xi')+2\varphi]} + e^{-j[\omega_m (\xi+\xi')+2\varphi]} - e^{j\omega_m (\xi-\xi')} - e^{-j\omega_m (\xi-\xi')} \right] \\[8pt]
 &\quad\quad\quad \cdot \left[ \Gamma(\xi-\xi', \xi) + \mu(\xi)\mu(\xi') \right]f(t-\xi)f(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi'
 \end{aligned}
 $$
 含有 $\mu(\xi)\mu(\xi')$ 这一项在计算完后就等于 $\mathrm{E}[d(t)]^2$ ，因而二者相减结果为零。于是对上式，令 $\xi \leftarrow t -\xi$ ，$\xi' \leftarrow t-\xi'$ ，之后再令 $\eta = \xi-\xi'$ ，就有
 $$
-\Gamma_d(\tau) = -\frac{1}{4}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \left[e^{j[2\omega_m (t-\xi)+\omega_m\eta+2\varphi]} + e^{-j[2\omega_m (t-\xi)+\omega_m\eta+2\varphi]} - e^{j\omega_m \eta} - e^{-j\omega_m \eta} \right] \Gamma(\eta, t-\xi)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta
+\begin{aligned}
+\mathrm{Cov}(d,\tau) = -\frac{1}{4}\iint_{\mathbb{R}^2} & \left[e^{j[2\omega_m (t-\xi)+\omega_m\eta+2\varphi]} + e^{-j[2\omega_m (t-\xi)+\omega_m\eta+2\varphi]} - e^{j\omega_m \eta} - e^{-j\omega_m \eta} \right] \\[8pt]
+&\Gamma(\eta, t-\xi)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta
+\end{aligned}
 $$
 将 $\Gamma(\eta, t-\xi)$ 做 Fourier 展开，上式可以写为两部分
 $$
 \begin{aligned}
-\Gamma_d(\tau) = & -\frac{1}{4} \sum_{k=-\infty}^{+\infty} \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \left[e^{j[(k+2)\omega_m (t-\xi)+\omega_m\eta+2\varphi]} + e^{j[(k-2)\omega_m (t-\xi)-\omega_m\eta-2\varphi]} \right] \Gamma_k(\eta)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta \\[8pt]
-& +\frac{1}{4} \sum_{k=-\infty}^{+\infty} \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\left[ e^{j[k\omega_m (t-\xi)+\omega_m\eta]} + e^{j[k\omega_m (t-\xi)-\omega_m\eta]} \right] \Gamma_k(\eta)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta
+\mathrm{Cov}(d,\tau) = & -\frac{1}{4} \sum_{k=-\infty}^{+\infty} \iint_{\mathbb{R}^2} \left[e^{j[(k+2)\omega_m (t-\xi)+\omega_m\eta+2\varphi]} + e^{j[(k-2)\omega_m (t-\xi)-\omega_m\eta-2\varphi]} \right] \Gamma_k(\eta)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta \\[8pt]
+& +\frac{1}{4} \sum_{k=-\infty}^{+\infty} \iint_{\mathbb{R}^2}\left[ e^{j[k\omega_m (t-\xi)+\omega_m\eta]} + e^{j[k\omega_m (t-\xi)-\omega_m\eta]} \right] \Gamma_k(\eta)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta
 \end{aligned}
 $$
 
@@ -135,7 +154,7 @@ ___
 
 关于 $\xi$ 的积分是 $f$ 与自身卷积的 Fourier 变换，因而在频域就是 $F$ 与自身的乘积。不如来反演一遍：
 $$
-\int_{-\infty}^{+\infty} f(\xi)f(\xi-\eta-\tau) e^{-jk\omega_m\xi} \mathrm{d}\xi = \frac{1}{4\pi^2}\iiint F(\omega)F(\omega') e^{j(\omega + \omega' - k\omega_m)\xi} e^{-j\omega'(\eta+\tau)} \mathrm{d}\xi\mathrm{d}\omega\mathrm{d}\omega'
+\int_{-\infty}^{+\infty} f(\xi)f(\xi-\eta-\tau) e^{-jk\omega_m\xi} \mathrm{d}\xi = \frac{1}{4\pi^2}\iiint_{\mathbb{R}^3} F(\omega)F(\omega') e^{j(\omega + \omega' - k\omega_m)\xi} e^{-j\omega'(\eta+\tau)} \mathrm{d}\xi\mathrm{d}\omega\mathrm{d}\omega'
 $$
 该式的结果显然是
 $$
@@ -145,14 +164,34 @@ $$
 
 ___
 
-这样，$\Gamma_d(\tau)$ 又可以写为
+这样一来，$\mathrm{Cov}(d,\tau)$ 又可以写为
 $$
 \begin{aligned}
-\Gamma_d(\tau) = & -\frac{1}{4} \int_{-\infty}^{+\infty} \left[ e^{j2\varphi}\int_{-\infty}^{+\infty} \Gamma_{-2}(\eta)e^{j(\omega+\omega_m)\eta} \mathrm{d}\eta + e^{-j2\varphi}\int_{-\infty}^{+\infty} \Gamma_2(\eta)e^{j(\omega-\omega_m)\eta} \mathrm{d}\eta \right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega \\[8pt]
-& +\frac{1}{4} \int_{-\infty}^{+\infty} \left[\int_{-\infty}^{+\infty} \Gamma_0(\eta) \left( e^{j(\omega + \omega_m)\eta} + e^{j(\omega-\omega_m)\eta} \right) \mathrm{d}\eta\right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega
+\mathrm{Cov}(d,\tau) = & -\frac{1}{8\pi} \int_{-\infty}^{+\infty} \left[ e^{j2\varphi}\int_{-\infty}^{+\infty} \Gamma_{-2}(\eta)e^{j(\omega+\omega_m)\eta} \mathrm{d}\eta + e^{-j2\varphi}\int_{-\infty}^{+\infty} \Gamma_2(\eta)e^{j(\omega-\omega_m)\eta} \mathrm{d}\eta \right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega \\[8pt]
+& +\frac{1}{8\pi} \int_{-\infty}^{+\infty} \left[\int_{-\infty}^{+\infty} \Gamma_0(\eta) \left( e^{j(\omega + \omega_m)\eta} + e^{j(\omega-\omega_m)\eta} \right) \mathrm{d}\eta\right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega
 \end{aligned}
 $$
 由于自协方差也是实数，所以 $\Gamma_{-2}(\eta) = \Gamma_2^\ast(\eta)$ ，因而上式可以继续写为
 $$
-\Gamma_d(\tau) = \frac{1}{2} \int_{-\infty}^{+\infty} \mathrm{Re}\left\{  \right\} |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega
+\mathrm{Cov}(d,\tau) = \frac{1}{8\pi} \int_{-\infty}^{+\infty} \left[ S_0(\omega_m-\omega) + S_0(-\omega_m-\omega)  - e^{-j2\varphi}S_2(\omega_m - \omega) - e^{j2\varphi}S_2(-\omega_m - \omega)\right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega
 $$
+对于 $S_0(-\omega_m - \omega)$ 这一项，首先令 $\omega \leftarrow -\omega$ ，然后利用 $S_0(-\omega_m + \omega) = S_0^\ast(\omega_m - \omega)$ ；对于 $S_2(-\omega_m-\omega)$ 完全同理。这样上式最终成为
+
+{% note primary %}
+
+**循环平稳过程锁定放大之后的自协方差**：记 $v(t)$ 是一个广义循环平稳过程，循环基频为 $\omega_m$ ，各阶循环自协方差为 $\Gamma_k(\tau)$ ；采用基频进行锁定放大后的结果记为 $d(t)$ ，那么它的自协方差
+$$
+\mathrm{Cov}(d,\tau) = \frac{1}{2} \mathrm{Re} \left\{ \frac{1}{2\pi} \int_{-\infty}^{+\infty} \left[ S_0(\omega_m-\omega) - e^{-j2\varphi}S_2(\omega_m - \omega)\right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega \right\}
+$$
+这里 $F$ 是锁定放大过程中低通滤波的频域传递函数，$\varphi$ 是正弦本振的解调相位
+
+{% endnote %}
+
+如果低通滤波器的带宽够窄、降速够快（在数字系统中几百阶的速降滤波器很容易实现），而且 $S_0, S_2$ 在这个带宽内都是近似平坦的，那么上式可以简化为
+$$
+\mathrm{Cov}(d,\tau) = \frac{1}{2} \mathrm{Re} \left[ S_0(\omega_m) - e^{-j2\varphi}S_2(\omega_m)\right] \cdot \left[ \frac{1}{2\pi} \int_{-\infty}^{+\infty}  |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega \right]
+$$
+这里可以将后半部分提出实部算子之外是因为 $|F(\omega)|^2 = F(\omega)F^\ast(\omega) = F(\omega)F(-\omega)$ ，它显然是一个偶函数；而偶函数的 Fourier 变换必然是实数，无需再额外取实部
+
+
+

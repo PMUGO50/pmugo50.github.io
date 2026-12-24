@@ -1,5 +1,5 @@
 ---
-title: 独立平稳增量下的矩估计
+title: 独立平稳增量假设下的矩估计
 date: 2026-10-16 21:25:37
 categories: 时间序列处理
 mathjax: true
