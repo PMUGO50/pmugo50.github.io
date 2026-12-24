@@ -1164,7 +1164,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #41988b;
+  background: #90d2a3;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2500,7 +2500,7 @@ hr {
 .note.info {
   background-color: #ebf5f1;
   border-left-color: #357d64;
-  color: #1c4033;
+  color: #293f37;
 }
 .post-body .note.info p,
 .note.info p,
@@ -2530,7 +2530,7 @@ hr {
 .note.warning {
   background-color: #fcf5eb;
   border-left-color: #b0751a;
-  color: #59390b;
+  color: #463c2e;
 }
 .post-body .note.warning p,
 .note.warning p,
@@ -2560,7 +2560,7 @@ hr {
 .note.danger {
   background-color: #f9f0f0;
   border-left-color: #9e3e3e;
-  color: #4a1c1c;
+  color: #412b2b;
 }
 .post-body .note.danger p,
 .note.danger p,
