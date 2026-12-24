@@ -114,8 +114,45 @@ $$
 以及它的自协方差 $\Gamma_d(\tau) =\mathrm{E}[d(t)d(t-\tau)] - \mathrm{E}[d(t)]^2$ ，来计算
 $$
 \begin{aligned}
-\mathrm{E}[d(t)d(t-\tau)] &= \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)\sin(\omega_m \xi' + \varphi)\mathrm{E}[v(\xi)v(\xi')] f(t-\xi)f(t-\tau-\xi) \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
-&= -\frac{1}{4}\int_{-\infty}^{+\infty} \left[e^{j[\omega_m (\xi+\xi')+2\varphi]} + e^{-j[\omega_m (\xi+\xi')+2\varphi]} - e^{j\omega_m (\xi-\xi')} - e^{-j\omega_m (\xi-\xi')} \right] \\[8pt]
-&\quad\quad\quad \cdot \left[ \Gamma(\xi-\xi', \xi) + \mu(\xi)\mu(\xi') \right]f(t-\xi)f(t-\tau-\xi) \mathrm{d}\xi\mathrm{d}\xi'
+\mathrm{E}[d(t)d(t-\tau)] &= \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \sin(\omega_m \xi + \varphi)\sin(\omega_m \xi' + \varphi)\mathrm{E}[v(\xi)v(\xi')] f(t-\xi)f(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi' \\[8pt]
+&= -\frac{1}{4}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \left[e^{j[\omega_m (\xi+\xi')+2\varphi]} + e^{-j[\omega_m (\xi+\xi')+2\varphi]} - e^{j\omega_m (\xi-\xi')} - e^{-j\omega_m (\xi-\xi')} \right] \\[8pt]
+&\quad\quad\quad \cdot \left[ \Gamma(\xi-\xi', \xi) + \mu(\xi)\mu(\xi') \right]f(t-\xi)f(t-\tau-\xi') \mathrm{d}\xi\mathrm{d}\xi'
 \end{aligned}
+$$
+含有 $\mu(\xi)\mu(\xi')$ 这一项在计算完后就等于 $\mathrm{E}[d(t)]^2$ ，因而二者相减结果为零。于是对上式，令 $\xi \leftarrow t -\xi$ ，$\xi' \leftarrow t-\xi'$ ，之后再令 $\eta = \xi-\xi'$ ，就有
+$$
+\Gamma_d(\tau) = -\frac{1}{4}\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \left[e^{j[2\omega_m (t-\xi)+\omega_m\eta+2\varphi]} + e^{-j[2\omega_m (t-\xi)+\omega_m\eta+2\varphi]} - e^{j\omega_m \eta} - e^{-j\omega_m \eta} \right] \Gamma(\eta, t-\xi)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta
+$$
+将 $\Gamma(\eta, t-\xi)$ 做 Fourier 展开，上式可以写为两部分
+$$
+\begin{aligned}
+\Gamma_d(\tau) = & -\frac{1}{4} \sum_{k=-\infty}^{+\infty} \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \left[e^{j[(k+2)\omega_m (t-\xi)+\omega_m\eta+2\varphi]} + e^{j[(k-2)\omega_m (t-\xi)-\omega_m\eta-2\varphi]} \right] \Gamma_k(\eta)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta \\[8pt]
+& +\frac{1}{4} \sum_{k=-\infty}^{+\infty} \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\left[ e^{j[k\omega_m (t-\xi)+\omega_m\eta]} + e^{j[k\omega_m (t-\xi)-\omega_m\eta]} \right] \Gamma_k(\eta)f(\xi)f(\xi-\eta-\tau) \mathrm{d}\xi\mathrm{d}\eta
+\end{aligned}
+$$
+
+___
+
+关于 $\xi$ 的积分是 $f$ 与自身卷积的 Fourier 变换，因而在频域就是 $F$ 与自身的乘积。不如来反演一遍：
+$$
+\int_{-\infty}^{+\infty} f(\xi)f(\xi-\eta-\tau) e^{-jk\omega_m\xi} \mathrm{d}\xi = \frac{1}{4\pi^2}\iiint F(\omega)F(\omega') e^{j(\omega + \omega' - k\omega_m)\xi} e^{-j\omega'(\eta+\tau)} \mathrm{d}\xi\mathrm{d}\omega\mathrm{d}\omega'
+$$
+该式的结果显然是
+$$
+\frac{1}{2\pi}\int_{-\infty}^{+\infty} F(\omega)F(-\omega+k\omega_m) e^{j(\omega - k\omega_m)(\eta+\tau)} \mathrm{d}\omega \approx \frac{1}{2\pi}\left[\int_{-\infty}^{+\infty} |F(\omega)|^2 e^{j\omega(\eta+\tau)} \mathrm{d}\omega\right]\delta_{k0}
+$$
+这里利用了滤波器带宽远小于 $\omega_m$ 的设定，以及实信号 Fourier 变换的特性 $F(-\omega) = F^\ast(\omega)$ 
+
+___
+
+这样，$\Gamma_d(\tau)$ 又可以写为
+$$
+\begin{aligned}
+\Gamma_d(\tau) = & -\frac{1}{4} \int_{-\infty}^{+\infty} \left[ e^{j2\varphi}\int_{-\infty}^{+\infty} \Gamma_{-2}(\eta)e^{j(\omega+\omega_m)\eta} \mathrm{d}\eta + e^{-j2\varphi}\int_{-\infty}^{+\infty} \Gamma_2(\eta)e^{j(\omega-\omega_m)\eta} \mathrm{d}\eta \right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega \\[8pt]
+& +\frac{1}{4} \int_{-\infty}^{+\infty} \left[\int_{-\infty}^{+\infty} \Gamma_0(\eta) \left( e^{j(\omega + \omega_m)\eta} + e^{j(\omega-\omega_m)\eta} \right) \mathrm{d}\eta\right] |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega
+\end{aligned}
+$$
+由于自协方差也是实数，所以 $\Gamma_{-2}(\eta) = \Gamma_2^\ast(\eta)$ ，因而上式可以继续写为
+$$
+\Gamma_d(\tau) = \frac{1}{2} \int_{-\infty}^{+\infty} \mathrm{Re}\left\{  \right\} |F(\omega)|^2 e^{j\omega\tau}\mathrm{d}\omega
 $$
