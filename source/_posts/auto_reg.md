@@ -148,5 +148,15 @@ $$
 $$
 r_n = \hat{r}_n + e_n^{(p)} \quad,\quad \hat{r}_n = \beta_0^{(p)} + \sum_{k=1}^p \beta_k^{(p)} r_{n-k}
 $$
-实际上，如果试图将 $e_n^{(p)}$ 继续写为
+实际上，可以将 $r_{n-1}$ 与 $e_{n}^{(p)}$ 做内积，得到
+$$
+0=\Braket{e_{n}^{(p)}, r_{n-1}} = \sum_{k=1}^p \beta_k^{(p)} \Braket{e_{n}^{(p)}, r_{n-1-k}} + \Braket{e_{n}^{(p)}, e_{n-1}^{(p)}} = \beta_p^{(p)} \Braket{e_{n}^{(p)}, r_{n-1-p}}
+$$
+ 这里利用了在最优自回归下 $e_n^{(p)}$ 与 $r_{n-1},\cdots,r_{n-p}$ 都线性无关，以及 $e_n^{(p)}$ 自身的白噪声特性。于是该式要求 $\Braket{e_{n}^{(p)}, r_{n-1-p}} = 0$ ，不断递推可以得到对于所有的 $k > 0$ 都有  $\Braket{e_{n}^{(p)}, r_{n-k}} = 0$ 
+
+因此 $e_n^{(p)}$ 就不可能再表成有限个 $r_{n-k}$ 的非零线性组合。也就是说如果对 $r_n$ 求 $m > p$ 阶的最优自回归，将会有
+$$
+\beta_k^{(m)} = \begin{cases} \beta_k^{(p)} &, k\leq p \\ 0 &, k> p \end{cases}
+$$
+换句话说，AR(p) 过程的 PACF 满足：
 
