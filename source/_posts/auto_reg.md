@@ -162,6 +162,24 @@ $$
 $$
 换句话说，对于一个 AR(p) 过程，**当 PACF 的阶数 $l > p$ 时就有 $\tilde{\rho}(l) = \beta_l^{(l)} = 0$** ；因而对于一个 AR 过程，通过获知它的 PACF ，就能够定出阶数 $p$ 
 
-## 渐近检验
+不过在实际中和其它矩一样，PACF 也是一个样本估计值。将 $l-1$ 阶自回归滤波的残差记为 $\hat{e}_n^{(l-1)}, \hat{e}_n^{\prime(l-1)}$ ，在过程平稳的情况下 PACF 的估计值就是
+$$
+\widehat{\tilde{\rho}(l)} = \frac{ \sum_{n} \hat{e}_{n}^{(l-1)}\hat{e}_{n-l}^{\prime(l-1)}/n }{\sum_{n} \hat{e}_{n}^{(l-1)\ 2}/n }
+$$
+对于一个 AR(p) 过程，当 $n \rightarrow \infty$ 时那些 $l > p$ 的 PACF 将渐近地趋向于独立的正态分布，即
+$$
+\left[\begin{matrix} \widehat{\tilde{\rho}(p+1)} \\ \vdots \\ \widehat{\tilde{\rho}(h)} \end{matrix}\right] \overset{\mathrm{d}}{\longrightarrow} N\left(0, \frac{1}{n}\boldsymbol{I}_{h-p} \right)
+$$
+有关这个结论，似乎从鞅中心极限定理出发可以给予严格的证明。另一种表述也可以见 <span style="color:#417FBE; font-style:italic">S. Ku and E. Seneta, "Quenouille-type Theorem on Autocorrelations," Ann. Inst. Statist. Math., vol. 48, pp. 621(1996).</span> 
 
-不过在实际中，一般先通过相合估计得到自相关函数，然后经由 Y-W 方程求出 PACF ，因而 PACF 也是一个样本估计值。
+不过总之这样可以构造一个 $\chi^2$ 统计量，用以检验 AR 过程的阶数
+
+{% note warning %}
+
+**Quenouille 检验**：对于一个随机过程 $r_n$ 记它的 PACF 估计值是 $\widehat{\tilde{\rho}(l)}$ ，做出原假设 $H_0:$ 随机过程 $r_n$ 是一个 AR(p) 过程，并构造如下 Quenouille 统计量
+$$
+\mathcal{Q} = \sum_{l=p+1}^h \widehat{\tilde{\rho}(l)}^2
+$$
+在原假设成立的情况下，Quenouille 统计量服从 $\chi^2(h-p)$ 分布；因而如果 $F_{\chi^2}(\mathcal{Q}) < 1 - \alpha$ ，就可以断言原假设有 $\alpha$ 的可能显著成立
+
+{% endnote %}
