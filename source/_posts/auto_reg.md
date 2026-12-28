@@ -264,7 +264,7 @@ $$
 $$
 \mathcal{Q}_{p,h} = n\sum_{l=p+1}^{h} \left. \hat{\beta}_{l}^{(l)} \right.^2 \sim \chi^2(h-p)
 $$
-那么可以构造一个假设检验
+以上推导完全可以参见<span style="color:#417FBE; font-style:italic">S. Ku and E. Seneta, "Quenouille-type Theorem on Autocorrelations," Ann. Inst. Statist. Math., vol. 48, pp. 621(1996).</span> 总之现在可以构造一个假设检验
 
 {% note warning %}
 
