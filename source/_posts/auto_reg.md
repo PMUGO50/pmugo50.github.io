@@ -262,7 +262,7 @@ $$
 
 因而对于一个 AR(p) 过程，如下 **Quenouille 统计量**应当服从 $\chi^2$ 分布
 $$
-\mathcal{Q}_{p,h} = \sqrt{n}\sum_{l=p+1}^{h} \hat{\beta}_{l}^{(l)} \sim \chi^2(h-p)
+\mathcal{Q}_{p,h} = n\sum_{l=p+1}^{h} \left. \hat{\beta}_{l}^{(l)} \right.^2 \sim \chi^2(h-p)
 $$
 那么可以构造一个假设检验
 
