@@ -263,7 +263,7 @@ $$
 
 1. 做出原假设 $H_0: \mu \leq r_f$ 
 2. 统计 $\bar{r}, s^2, \hat{\kappa}_3, \hat{\kappa}_4$ ，计算 $\mathcal{T} = \sqrt{n/n_\mathrm{A}} \hat{\mathcal{S}}$ 以及累积分布函数 $F$ 
-3. 如果 $F(\mathcal{T}) \geq 1-\alpha\%$ ，那么就可以断言：原假设只有 $\alpha$ 的可能显著成立；因而有 $1-\alpha$ 的把握认为 $\mu > r_f$ 
+3. 如果 $F(\mathcal{T}) \geq 1-\alpha$ ，那么就可以断言：原假设只有 $\alpha$ 的可能显著成立；因而有 $1-\alpha$ 的把握认为 $\mu > r_f$ 
 
 {% endnote %}
 

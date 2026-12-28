@@ -120,7 +120,7 @@ $$
 $$
 这个方程被称为 **Yule-Walker 方程**。关于 $r_{n-l}$ 的回归系数求解方程完全一致，因而得到 $\beta_k^{\prime(l-1)} = \beta_k^{(l-1)}$ ；再求 $r_n, r_{n-l}$ 的方差，得到
 $$
-\mathrm{Var}(r_n) = \boldsymbol{\beta}^{(l-1)T} \boldsymbol{\Gamma}\boldsymbol{\beta}^{(l-1)} + \mathrm{Var}\left( e_{n}^{(l-1)} \right) \quad,\quad \mathrm{Var}(r_{n-l}) = \boldsymbol{\beta}^{\prime(l-1)T} \boldsymbol{\Gamma}\boldsymbol{\beta}^{\prime(l-1)} + \mathrm{Var}\left( e_{n-l}^{\prime(l-1)} \right)
+\mathrm{Var}(r_n) = \boldsymbol{\beta}^{(l-1)T} \boldsymbol{\Gamma}^{(l-1)}\boldsymbol{\beta}^{(l-1)} + \mathrm{Var}\left( e_{n}^{(l-1)} \right) \quad,\quad \mathrm{Var}(r_{n-l}) = \boldsymbol{\beta}^{\prime(l-1)T} \boldsymbol{\Gamma}^{(l-1)}\boldsymbol{\beta}^{\prime(l-1)} + \mathrm{Var}\left( e_{n-l}^{\prime(l-1)} \right)
 $$
 由于过程的平稳性，$\mathrm{Var}(r_n) =\mathrm{Var}(r_{n-l}) =\Gamma(0)$ ，所以这也要求 $\mathrm{Var}\left( e_{n}^{(l-1)} \right) = \mathrm{Var}\left( e_{n-l}^{\prime(l-1)} \right)$ 
 
@@ -162,24 +162,116 @@ $$
 $$
 换句话说，对于一个 AR(p) 过程，**当 PACF 的阶数 $l > p$ 时就有 $\tilde{\rho}(l) = \beta_l^{(l)} = 0$** ；因而对于一个 AR 过程，通过获知它的 PACF ，就能够定出阶数 $p$ 
 
-不过在实际中和其它矩一样，PACF 也是一个样本估计值。将 $l-1$ 阶自回归滤波的残差记为 $\hat{e}_n^{(l-1)}, \hat{e}_n^{\prime(l-1)}$ ，在过程平稳的情况下 PACF 的估计值就是
-$$
-\widehat{\tilde{\rho}(l)} = \frac{ \sum_{n} \hat{e}_{n}^{(l-1)}\hat{e}_{n-l}^{\prime(l-1)}/n }{\sum_{n} \hat{e}_{n}^{(l-1)\ 2}/n }
-$$
-对于一个 AR(p) 过程，当 $n \rightarrow \infty$ 时那些 $l > p$ 的 PACF 将渐近地趋向于独立的正态分布，即
-$$
-\left[\begin{matrix} \widehat{\tilde{\rho}(p+1)} \\ \vdots \\ \widehat{\tilde{\rho}(h)} \end{matrix}\right] \overset{\mathrm{d}}{\longrightarrow} N\left(0, \frac{1}{n}\boldsymbol{I}_{h-p} \right)
-$$
-有关这个结论，似乎从鞅中心极限定理出发可以给予严格的证明。另一种表述也可以见 <span style="color:#417FBE; font-style:italic">S. Ku and E. Seneta, "Quenouille-type Theorem on Autocorrelations," Ann. Inst. Statist. Math., vol. 48, pp. 621(1996).</span> 
+## 渐近检验
 
-不过总之这样可以构造一个 $\chi^2$ 统计量，用以检验 AR 过程的阶数
+在实际中，PACF 是通过样本值估计得到的，因而即使对于 AR(p) 过程，其 PACF 也一般不会在 $l > p$ 之后完全等于零
+
+记 $y_n = r_n - \mu$ 是扣除均值之后的零期望 AR(p) 过程，样本 PACF $\widehat{\tilde{\rho}(l)} = \hat{\beta}^{(l)}_l$ 一般通过直接求解样本 Y-W 方程得到，即
+$$
+\left[\begin{matrix}
+\hat{\Gamma}(0) & \cdots & \hat{\Gamma}(l-1) \\ \vdots & \ddots & \vdots \\ \hat{\Gamma}(l-1) & \cdots & \hat{\Gamma}(0)
+\end{matrix}\right]
+\left[\begin{matrix}
+\hat{\beta}_1^{(l)} \\ \vdots\\ \hat{\beta}_{l}^{(l)}
+\end{matrix}\right]
+= \left[\begin{matrix}
+\hat{\Gamma}(1) \\ \vdots\\ \hat{\Gamma}(l)
+\end{matrix}\right] \quad,\mathrm{i.e.}\quad \hat{\boldsymbol{\Gamma}}^{(l)}\hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\gamma}}^{(l)}
+$$
+将回归系数的样本估计值与真值相减，记 $\Delta \hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\beta}}^{(l)} - \boldsymbol{\beta}^{(l)} $ ，那么将会有
+$$
+\hat{\boldsymbol{\Gamma}}^{(l)}\Delta \hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\epsilon}}^{(l)} \quad,\quad \hat{\boldsymbol{\epsilon}}^{(l)} =
+\frac{1}{n}\sum_n \left[\begin{matrix}
+y_{n-1}\left( y_n - \sum_{k=1}^l \beta^{(l)}_k y_{n-k} \right) \\ \vdots\\ y_{n-l}\left( y_n - \sum_{k=1}^l \beta^{(l)}_k y_{n-k} \right)
+\end{matrix}\right]
+= \left[\begin{matrix}
+\widehat{e_n^{(l)}y_{n-1}} \\ \vdots\\ \widehat{e_n^{(l)}y_{n-l}}
+\end{matrix}\right]
+$$
+对于 AR(p) 过程，当  $l > p$ 时，始终有 $e_n^{(l)} = e_n^{(p)}$ ；因此可以将这个方程重新分块写为
+$$
+\left[\begin{matrix}
+\hat{\boldsymbol{\Gamma}}^{(l-1)} & \hat{\boldsymbol{\gamma}}^{\prime(l-1)} \\ \hat{\boldsymbol{\gamma}}^{\prime(l-1)T} & \hat{\Gamma}(0)
+\end{matrix}\right]
+\left[\begin{matrix}
+\Delta\hat{\boldsymbol{\beta}}^{\prime(l)} \\ \Delta\hat{\beta}_{l}^{(l)}
+\end{matrix}\right]
+= \left[\begin{matrix}
+\hat{\boldsymbol{\epsilon}}^{(l-1)} \\ \widehat{e_n^{(p)}y_{n-l}}
+\end{matrix}\right] \quad\Rightarrow\quad
+\begin{cases}
+\hat{\boldsymbol{\Gamma}}^{(l-1)} \Delta\hat{\boldsymbol{\beta}}^{\prime(l)} + \Delta\hat{\beta}_{l}^{(l)}\hat{\boldsymbol{\gamma}}^{\prime(l-1)} = \hat{\boldsymbol{\epsilon}}^{(l-1)} \\[6pt]
+\hat{\boldsymbol{\gamma}}^{\prime(l-1)T} \Delta\hat{\boldsymbol{\beta}}^{\prime(l)} + \Delta\hat{\beta}_{l}^{(l)}\hat{\Gamma}(0) = \widehat{e_n^{(p)}y_{n-l}}
+\end{cases}
+$$
+这里 $\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ 是 $\hat{\boldsymbol{\gamma}}^{(l-1)}$ 的倒序排列，。由第一式可以得到 $\Delta\hat{\boldsymbol{\beta}}^{\prime(l)} = \hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} - \Delta\hat{\beta}_{l}^{(l)}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ ，再代入第二式得到
+$$
+\Delta\hat{\beta}_{l}^{(l)} = \frac{ \widehat{e_n^{(p)}y_{n-l}} - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} }{ \hat{\Gamma}(0) - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)} }
+$$
+
+___
+
+关于表达式里的分子，由于 $\hat{\boldsymbol{\Gamma}}^{(l-1)}\hat{\boldsymbol{\beta}}^{(l-1)} = \hat{\boldsymbol{\gamma}}^{(l-1)}$ ，那么
+
+- 首先 $\boldsymbol{\Gamma}^{(l-1)}$ 是对称的，因此 $\hat{\boldsymbol{\beta}}^{(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)} = \hat{\boldsymbol{\gamma}}^{(l-1) T}$ 
+- 并且 $\boldsymbol{\Gamma}^{(l-1)}$ 也是 Toeplitz 矩阵，所以对 $\hat{\boldsymbol{\beta}}^{(l-1)}, \hat{\boldsymbol{\gamma}}^{(l-1)}$ 倒序之后方程依然成立
+
+所以就有 $\hat{\boldsymbol{\beta}}^{\prime(l-1) T} = \hat{\boldsymbol{\gamma}}^{\prime(l-1) T} \hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}$ ，因而代入就得到完整的分子是
+$$
+\widehat{e_n^{(p)}y_{n-l}} - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} = \frac{1}{n}\sum_{n} e_n^{(p)} \left( y_{n-l} - \sum_{k=1}^{l-1} \beta^{(l-1)}_k y_{n-l+k} \right) = \frac{1}{n} \sum_{n} e_n^{(p)} e_{n-l}^{\prime(l-1)}
+$$
+而式中的分母 $\hat{\Gamma}(0) - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ 随着 $n \rightarrow \infty$ 趋向于 $\mathrm{Var}\left(e_n^{(l-1)} \right)$ ，这是因为对于真值 $\Gamma(0)$ 有
+$$
+\Gamma(0) = \mathrm{Var}(r_n) = \boldsymbol{\beta}^{(l-1)T} \boldsymbol{\Gamma}^{(l-1)}\boldsymbol{\beta}^{(l-1)} + \mathrm{Var}\left( e_{n}^{(l-1)} \right) = \boldsymbol{\gamma}^{(l-1)T} \boldsymbol{\Gamma}^{(l-1)\ -1}\boldsymbol{\gamma}^{(l-1)} + \mathrm{Var}\left( e_{n}^{(l-1)} \right)
+$$
+这里 $\boldsymbol{\gamma}^{(l-1)T} \boldsymbol{\Gamma}^{(l-1)\ -1}\boldsymbol{\gamma}^{(l-1)} = \boldsymbol{\gamma}^{\prime(l-1)T} \boldsymbol{\Gamma}^{(l-1)\ -1}\boldsymbol{\gamma}^{\prime(l-1)}$ ，同样因为 $\boldsymbol{\Gamma}^{(l-1)}$ 是对称的 Toeplitz 矩阵
+
+由于方差的样本估计与真值之间误差的方差具有 $n^{-1}$ 的量级，因而误差标准差在 $O_p(n^{-1/2})$ 量级上；而对于 AR(p) 过程，在 $l> p$ 的情况下始终有 $\mathrm{Var}\left( e_{n}^{(l-1)} \right) = \mathrm{Var}\left(e_n^{(p)} \right)$ ，记为 $\sigma_e^2$ 
+
+___
+
+现在 $\hat{\beta}_{l}^{(l)} = \beta_{l}^{(l)} + \Delta\hat{\beta}_{l}^{(l)}$ ，对于 $l > p$ 的情况真值 $\beta_{l}^{(l)} = 0$ ，所以将有
+$$
+\widehat{\tilde{\rho}(l)} = \hat{\beta}_{l}^{(l)} = \frac{1}{n\sigma_e^2} \sum_{n} e_n^{(p)} e_{n-l}^{\prime(l-1)} + O_p(n^{-1/2})
+$$
+对于 AR(p) 过程，当 $l> p$ 时后向自回归残差 $e_{n-l}^{\prime(l-1)} = e^{(p)}_{n-l+p}$ ，因此 $e_{n-l}^{\prime(l-1)}$ 和 $e_n^{(p)}$ 是线性无关的，不同的 $e_{n-l}^{\prime(l-1)}$ 之间也是线性无关的
+
+记 $\mathcal{F}_{n-1}$ 是所有过去测量值 $\{ r_{n-1}, r_{n-2}, \cdots \}$ 的所有子集，在已知 $\mathcal{F}_{n-1}$ 的条件下，PACF 的条件期望是
+$$
+\mathrm{E}\left( \left. \hat{\beta}_{l}^{(l)} \right|\mathcal{F}_{n-1} \right) \overset{\mathrm{p}}{\longrightarrow} \frac{1}{n\sigma_e^2} \sum_{n} e_{n-l}^{\prime(l-1)} \mathrm{E}\left( \left. e_n^{(p)} \right|\mathcal{F}_{n-1} \right) = 0
+$$
+不同 $\beta_{l}^{(l)}$ 之间的条件协方差则是
+$$
+\begin{aligned}
+\mathrm{Cov}\left( \left. \beta_{l}^{(l)}, \beta_{m}^{(m)} \right| \mathcal{F}_{n-1} \right) & \overset{\mathrm{p}}{\longrightarrow} \frac{1}{n^2\sigma_e^4} \sum_{n,n'} \mathrm{E}\left( \left. e_n^{(p)} e_{n'}^{(p)} \right| \mathcal{F}_{n-1} \right)\mathrm{E}\left( \left. e_{n-l}^{\prime(l-1)} e_{n'-m}^{\prime(m-1)} \right| \mathcal{F}_{n-1} \right) \\[8pt]
+&= \frac{1}{n^2\sigma_e^2} \sum_{n} \mathrm{Var}\left( \left. e_{n-l}^{\prime(l-1)}\right| \mathcal{F}_{n-1} \right) \delta_{lm}
+\end{aligned}
+$$
+考虑到 $e_{n-l}^{\prime(l-1)} = e^{(p)}_{n-l+p}$ ，那么 $\mathrm{Cov}\left( \left. \beta_{l}^{(l)}, \beta_{m}^{(m)} \right| \mathcal{F}_{n-1} \right) \overset{\mathrm{p}}{\longrightarrow} \delta_{lm}/n$ ；应用鞅中心极限定理即可得到
+
+{% note primary %}
+
+**Quenouille 定理**：对于一个广义平稳的 AR(p) 过程 $r_n$ ，记它的 PACF 样本估计值为 $\hat{\beta}_{l}^{(l)}$ ，那么 $l>p$ 的 PACF 渐近服从
+$$
+\left[\begin{matrix}
+\hat{\beta}_{p+1}^{(p+1)} \\ \vdots\\ \hat{\beta}_{h}^{(h)} 
+\end{matrix}\right]
+\overset{\mathrm{d}}{\longrightarrow} N\left( 0, \frac{1}{n}\boldsymbol{I}_{h-p} \right)
+$$
+{% endnote %}
+
+因而对于一个 AR(p) 过程，如下 **Quenouille 统计量**应当服从 $\chi^2$ 分布
+$$
+\mathcal{Q}_{p,h} = \sqrt{n}\sum_{l=p+1}^{h} \hat{\beta}_{l}^{(l)} \sim \chi^2(h-p)
+$$
+那么可以构造一个假设检验
 
 {% note warning %}
 
-**Quenouille 检验**：对于一个随机过程 $r_n$ 记它的 PACF 估计值是 $\widehat{\tilde{\rho}(l)}$ ，做出原假设 $H_0:$ 随机过程 $r_n$ 是一个 AR(p) 过程，并构造如下 Quenouille 统计量
-$$
-\mathcal{Q} = \sum_{l=p+1}^h \widehat{\tilde{\rho}(l)}^2
-$$
-在原假设成立的情况下，Quenouille 统计量服从 $\chi^2(h-p)$ 分布；因而如果 $F_{\chi^2}(\mathcal{Q}) < 1 - \alpha$ ，就可以断言原假设有 $\alpha$ 的可能显著成立
+**Quenouille 检验**：
+
+1. 做出原假设 $H_0: r_n$ 是一个 AR(p) 过程 
+2. 计算 $\hat{\beta}_{p+1}^{(p+1)}, \cdots, \hat{\beta}_{h}^{(h)}$ ，并构造 Quenouillle 统计量 $\mathcal{Q}_{p,h}$ 
+3. 如果 $F_{\chi^2}(\mathcal{T}) < 1-\alpha$ ，那么就可以断言：原假设有 $\alpha$ 的可能显著成立
 
 {% endnote %}
