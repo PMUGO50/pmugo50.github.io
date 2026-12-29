@@ -178,17 +178,17 @@ $$
 \hat{\Gamma}(1) \\ \vdots\\ \hat{\Gamma}(l)
 \end{matrix}\right] \quad,\mathrm{i.e.}\quad \hat{\boldsymbol{\Gamma}}^{(l)}\hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\gamma}}^{(l)}
 $$
-将回归系数的样本估计值与真值相减，记 $\Delta \hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\beta}}^{(l)} - \boldsymbol{\beta}^{(l)} $ ，那么将会有
+将回归系数的样本估计值与真值相减，记 $\Delta \hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\beta}}^{(l)} - \boldsymbol{\beta}^{(l)}$ ，那么将会有
 $$
 \hat{\boldsymbol{\Gamma}}^{(l)}\Delta \hat{\boldsymbol{\beta}}^{(l)} = \hat{\boldsymbol{\epsilon}}^{(l)} \quad,\quad \hat{\boldsymbol{\epsilon}}^{(l)} =
-\frac{1}{n}\sum_n \left[\begin{matrix}
-y_{n-1}\left( y_n - \sum_{k=1}^l \beta^{(l)}_k y_{n-k} \right) \\ \vdots\\ y_{n-l}\left( y_n - \sum_{k=1}^l \beta^{(l)}_k y_{n-k} \right)
+\frac{1}{n}\sum_{i=l}^{n} \left[\begin{matrix}
+y_{i-1}\left( y_i - \sum_{k=1}^l \beta^{(l)}_k y_{i-k} \right) \\ \vdots\\ y_{i-l}\left( y_i - \sum_{k=1}^l \beta^{(l)}_k y_{i-k} \right)
 \end{matrix}\right]
 = \left[\begin{matrix}
-\widehat{e_n^{(l)}y_{n-1}} \\ \vdots\\ \widehat{e_n^{(l)}y_{n-l}}
+\widehat{e_i^{(l)}y_{i-1}} \\ \vdots\\ \widehat{e_i^{(l)}y_{i-l}}
 \end{matrix}\right]
 $$
-对于 AR(p) 过程，当  $l > p$ 时，始终有 $e_n^{(l)} = e_n^{(p)}$ ；因此可以将这个方程重新分块写为
+对于 AR(p) 过程，当  $l > p$ 时，始终有 $e_i^{(l)} = e_i^{(p)}$ ；因此可以将这个方程重新分块写为
 $$
 \left[\begin{matrix}
 \hat{\boldsymbol{\Gamma}}^{(l-1)} & \hat{\boldsymbol{\gamma}}^{\prime(l-1)} \\ \hat{\boldsymbol{\gamma}}^{\prime(l-1)T} & \hat{\Gamma}(0)
@@ -197,16 +197,16 @@ $$
 \Delta\hat{\boldsymbol{\beta}}^{\prime(l)} \\ \Delta\hat{\beta}_{l}^{(l)}
 \end{matrix}\right]
 = \left[\begin{matrix}
-\hat{\boldsymbol{\epsilon}}^{(l-1)} \\ \widehat{e_n^{(p)}y_{n-l}}
+\hat{\boldsymbol{\epsilon}}^{(l-1)} \\ \widehat{e_i^{(p)}y_{i-l}}
 \end{matrix}\right] \quad\Rightarrow\quad
 \begin{cases}
 \hat{\boldsymbol{\Gamma}}^{(l-1)} \Delta\hat{\boldsymbol{\beta}}^{\prime(l)} + \Delta\hat{\beta}_{l}^{(l)}\hat{\boldsymbol{\gamma}}^{\prime(l-1)} = \hat{\boldsymbol{\epsilon}}^{(l-1)} \\[6pt]
-\hat{\boldsymbol{\gamma}}^{\prime(l-1)T} \Delta\hat{\boldsymbol{\beta}}^{\prime(l)} + \Delta\hat{\beta}_{l}^{(l)}\hat{\Gamma}(0) = \widehat{e_n^{(p)}y_{n-l}}
+\hat{\boldsymbol{\gamma}}^{\prime(l-1)T} \Delta\hat{\boldsymbol{\beta}}^{\prime(l)} + \Delta\hat{\beta}_{l}^{(l)}\hat{\Gamma}(0) = \widehat{e_i^{(p)}y_{i-l}}
 \end{cases}
 $$
-这里 $\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ 是 $\hat{\boldsymbol{\gamma}}^{(l-1)}$ 的倒序排列，。由第一式可以得到 $\Delta\hat{\boldsymbol{\beta}}^{\prime(l)} = \hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} - \Delta\hat{\beta}_{l}^{(l)}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ ，再代入第二式得到
+这里 $\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ 是 $\hat{\boldsymbol{\gamma}}^{(l-1)}$ 的倒序排列。由第一式可以得到 $\Delta\hat{\boldsymbol{\beta}}^{\prime(l)} = \hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} - \Delta\hat{\beta}_{l}^{(l)}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ ，再代入第二式得到
 $$
-\Delta\hat{\beta}_{l}^{(l)} = \frac{ \widehat{e_n^{(p)}y_{n-l}} - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} }{ \hat{\Gamma}(0) - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)} }
+\Delta\hat{\beta}_{l}^{(l)} = \frac{ \widehat{e_i^{(p)}y_{i-l}} - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} }{ \hat{\Gamma}(0) - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)} }
 $$
 
 ___
@@ -218,7 +218,7 @@ ___
 
 所以就有 $\hat{\boldsymbol{\beta}}^{\prime(l-1) T} = \hat{\boldsymbol{\gamma}}^{\prime(l-1) T} \hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}$ ，因而代入就得到完整的分子是
 $$
-\widehat{e_n^{(p)}y_{n-l}} - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} = \frac{1}{n}\sum_{n} e_n^{(p)} \left( y_{n-l} - \sum_{k=1}^{l-1} \beta^{(l-1)}_k y_{n-l+k} \right) = \frac{1}{n} \sum_{n} e_n^{(p)} e_{n-l}^{\prime(l-1)}
+\widehat{e_i^{(p)}y_{i-l}} - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\epsilon}}^{(l-1)} = \frac{1}{n}\sum_{i=l}^{n} e_n^{(p)} \left( y_{i-l} - \sum_{k=1}^{l-1} \beta^{(l-1)}_k y_{i-l+k} \right) = \frac{1}{n} \sum_{i=l}^{n} e_i^{(p)} e_{i-l}^{\prime(l-1)}
 $$
 而式中的分母 $\hat{\Gamma}(0) - \hat{\boldsymbol{\gamma}}^{\prime(l-1) T}\hat{\boldsymbol{\Gamma}}^{(l-1)\ -1}\hat{\boldsymbol{\gamma}}^{\prime(l-1)}$ 随着 $n \rightarrow \infty$ 趋向于 $\mathrm{Var}\left(e_n^{(l-1)} \right)$ ，这是因为对于真值 $\Gamma(0)$ 有
 $$
@@ -226,28 +226,25 @@ $$
 $$
 这里 $\boldsymbol{\gamma}^{(l-1)T} \boldsymbol{\Gamma}^{(l-1)\ -1}\boldsymbol{\gamma}^{(l-1)} = \boldsymbol{\gamma}^{\prime(l-1)T} \boldsymbol{\Gamma}^{(l-1)\ -1}\boldsymbol{\gamma}^{\prime(l-1)}$ ，同样因为 $\boldsymbol{\Gamma}^{(l-1)}$ 是对称的 Toeplitz 矩阵
 
-由于方差的样本估计与真值之间误差的方差具有 $n^{-1}$ 的量级，因而误差标准差在 $O_p(n^{-1/2})$ 量级上；而对于 AR(p) 过程，在 $l> p$ 的情况下始终有 $\mathrm{Var}\left( e_{n}^{(l-1)} \right) = \mathrm{Var}\left(e_n^{(p)} \right)$ ，记为 $\sigma_e^2$ 
+由于方差的样本估计与真值之间误差的方差具有 $n^{-1}$ 的量级，因而误差标准差在 $O_p(n^{-1/2})$ 量级上；而对于 AR(p) 过程，在 $l> p$ 的情况下始终有 $\mathrm{Var}\left( e_{i}^{(l-1)} \right) = \mathrm{Var}\left(e_i^{(p)} \right)$ ，记为 $\sigma_e^2$ 
 
 ___
 
 现在 $\hat{\beta}_{l}^{(l)} = \beta_{l}^{(l)} + \Delta\hat{\beta}_{l}^{(l)}$ ，对于 $l > p$ 的情况真值 $\beta_{l}^{(l)} = 0$ ，所以将有
 $$
-\widehat{\tilde{\rho}(l)} = \hat{\beta}_{l}^{(l)} = \frac{1}{n\sigma_e^2} \sum_{n} e_n^{(p)} e_{n-l}^{\prime(l-1)} + O_p(n^{-1/2})
+\widehat{\tilde{\rho}(l)} = \hat{\beta}_{l}^{(l)} = \frac{1}{n\sigma_e^2} \sum_{i=l}^{n} e_i^{(p)} e_{i-l}^{\prime(l-1)} + O_p(n^{-1/2})
 $$
-对于 AR(p) 过程，当 $l> p$ 时后向自回归残差 $e_{n-l}^{\prime(l-1)} = e^{(p)}_{n-l+p}$ ，因此 $e_{n-l}^{\prime(l-1)}$ 和 $e_n^{(p)}$ 是线性无关的，不同的 $e_{n-l}^{\prime(l-1)}$ 之间也是线性无关的
+对于 AR(p) 过程，当 $l> p$ 时后向自回归残差 $e_{i-l}^{\prime(l-1)} = e^{(p)}_{i-l+p}$ ，因此 $e_{i-l}^{\prime(l-1)}$ 和 $e_i^{(p)}$ 是线性无关的，不同的 $e_{i-l}^{\prime(l-1)}$ 之间也是线性无关的
 
-记 $\mathcal{F}_{n-1}$ 是所有过去测量值 $\{ r_{n-1}, r_{n-2}, \cdots \}$ 的所有子集，在已知 $\mathcal{F}_{n-1}$ 的条件下，PACF 的条件期望是
+记 $\mathcal{F}_{i-1}$ 是所有过去测量值 $\{ r_{i-1}, r_{i-2}, \cdots \}$ 的所有子集，在已知 $\mathcal{F}_{i-1}$ 的条件下，被求和量的条件期望是
 $$
-\mathrm{E}\left( \left. \hat{\beta}_{l}^{(l)} \right|\mathcal{F}_{n-1} \right) \overset{\mathrm{p}}{\longrightarrow} \frac{1}{n\sigma_e^2} \sum_{n} e_{n-l}^{\prime(l-1)} \mathrm{E}\left( \left. e_n^{(p)} \right|\mathcal{F}_{n-1} \right) = 0
+\frac{1}{\sigma_e^2}\mathrm{E}\left( \left. e_i^{(p)} e_{i-l}^{\prime(l-1)} \right|\mathcal{F}_{i-1} \right) \overset{\mathrm{p}}{\longrightarrow} \frac{1}{\sigma_e^2} e_{i-l}^{\prime(l-1)} \mathrm{E}\left( \left. e_i^{(p)} \right|\mathcal{F}_{i-1} \right) = 0
 $$
-不同 $\beta_{l}^{(l)}$ 之间的条件协方差则是
+对不同的 $l$ ，利用残差的线性无关性，$e_i^{(p)} e_{i-l}^{\prime(l-1)}$ 之间的条件协方差则是
 $$
-\begin{aligned}
-\mathrm{Cov}\left( \left. \beta_{l}^{(l)}, \beta_{m}^{(m)} \right| \mathcal{F}_{n-1} \right) & \overset{\mathrm{p}}{\longrightarrow} \frac{1}{n^2\sigma_e^4} \sum_{n,n'} \mathrm{E}\left( \left. e_n^{(p)} e_{n'}^{(p)} \right| \mathcal{F}_{n-1} \right)\mathrm{E}\left( \left. e_{n-l}^{\prime(l-1)} e_{n'-m}^{\prime(m-1)} \right| \mathcal{F}_{n-1} \right) \\[8pt]
-&= \frac{1}{n^2\sigma_e^2} \sum_{n} \mathrm{Var}\left( \left. e_{n-l}^{\prime(l-1)}\right| \mathcal{F}_{n-1} \right) \delta_{lm}
-\end{aligned}
+\frac{1}{\sigma_e^4}\mathrm{Cov}\left( \left. e_i^{(p)} e_{i-l}^{\prime(l-1)}, e_i^{(p)} e_{i-m}^{\prime(m-1)} \right| \mathcal{F}_{i-1} \right) \overset{\mathrm{p}}{\longrightarrow} \frac{1}{\sigma_e^4}\mathrm{E}\left( \left. e_i^{(p)} e_{i}^{(p)} \right| \mathcal{F}_{i-1} \right)\mathrm{E}\left( \left. e_{i-l}^{\prime(l-1)} e_{i-m}^{\prime(m-1)} \right| \mathcal{F}_{i-1} \right) = \delta_{lm}
 $$
-考虑到 $e_{n-l}^{\prime(l-1)} = e^{(p)}_{n-l+p}$ ，那么 $\mathrm{Cov}\left( \left. \beta_{l}^{(l)}, \beta_{m}^{(m)} \right| \mathcal{F}_{n-1} \right) \overset{\mathrm{p}}{\longrightarrow} \delta_{lm}/n$ ；应用鞅中心极限定理即可得到
+在附加上一些严格化所需的条件，应用鞅中心极限定理即可得到
 
 {% note primary %}
 
@@ -264,7 +261,7 @@ $$
 $$
 \mathcal{Q}_{p,h} = n\sum_{l=p+1}^{h} \left. \hat{\beta}_{l}^{(l)} \right.^2 \sim \chi^2(h-p)
 $$
-以上推导完全可以参见<span style="color:#417FBE; font-style:italic">S. Ku and E. Seneta, "Quenouille-type Theorem on Autocorrelations," Ann. Inst. Statist. Math., vol. 48, pp. 621(1996).</span> 总之现在可以构造一个假设检验
+以上推导可以全部参照 <span style="color:#417FBE; font-style:italic">P. Brockwell and R. Davis, "Time Series: Theory and Methods," 2nd ed., Chap. 8, Sec. 1.</span> 总之现在可以构造一个假设检验
 
 {% note warning %}
 
