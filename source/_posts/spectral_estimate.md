@@ -25,7 +25,12 @@ $$
 $$
 完整的 $X(\omega)$ 的 Fourier 反演是 $x_n = (1/2\pi)\int_0^{\omega_s} X(\omega) e^{j2\pi(\omega/\omega_s)n} \mathrm{d}\omega$ ，那么以上估计值的 Fourier 反演可以写成这个积分对应的 Riemann 和形式，这只需要做近似 $\mathrm{d}\omega \leftarrow \omega_s/N$ ，就有
 $$
-\hat{x}_n = \frac{1}{2\pi} \sum_{k=0}^{N-1} \frac{\omega_s}{N}\hat{X}(\omega_{N,k}) e^{j2\pi(kn/N)} = \frac{1}{N} \sum_{n'=0}^{N-1} x_{n'} \sum_{k=0}^{N-1} e^{j2\pi(k/N)(n-n')}
+\hat{x}_n = \frac{1}{2\pi} \sum_{k=0}^{N-1} \frac{\omega_s}{N}\hat{X}(\omega_{N,k}) e^{j2\pi(kn/N)} = \frac{1}{N} \sum_{n'=0}^{N-1} x_{n'} \sum_{k=0}^{N-1} e^{j2\pi(k/N)(n-n')} = \frac{1}{N} \sum_{n'=0}^{N-1} x_{n'} \frac{\sin\left[(n-n')\pi\right]}{\sin\left[(n-n')\pi/N\right]} e^{j\pi(n-n')(1-1/N)}
+$$
+
+只有 $n-n'$ 是 $N$ 的整数倍时，$x_{n'}$ 后面的因子才为 1 ，其余情况都为 0 ，所以
+$$
+\hat{x}_n = 
 $$
 
 
