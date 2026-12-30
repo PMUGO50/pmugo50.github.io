@@ -248,11 +248,11 @@ $$
 
 {% note primary %}
 
-**Quenouille 定理**：对于一个广义平稳的 AR(p) 过程 $r_n$ ，记它的 PACF 样本估计值为 $\hat{\beta}_{l}^{(l)}$ ，那么 $l>p$ 的 PACF 渐近服从
+**Quenouille 第二定理**：对于一个广义平稳的 AR(p) 过程 $r_n$ ，记它的 PACF 样本估计值为 $\hat{\beta}_{l}^{(l)}$ ，那么 $l>p$ 的 PACF 渐近服从
 $$
 \left[\begin{matrix}
-\hat{\beta}_{p+1}^{(p+1)} \\ \vdots\\ \hat{\beta}_{h}^{(h)} 
-\end{matrix}\right]
+\hat{\beta}_{p+1}^{(p+1)} & \vdots & \hat{\beta}_{h}^{(h)} 
+\end{matrix}\right]^T
 \overset{\mathrm{d}}{\longrightarrow} N\left( 0, \frac{1}{n}\boldsymbol{I}_{h-p} \right)
 $$
 {% endnote %}
