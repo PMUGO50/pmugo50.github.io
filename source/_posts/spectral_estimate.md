@@ -6,9 +6,9 @@ mathjax: true
 description: 对于获得的有限样本，通过加窗改善谱估计的有效性
 ---
 
-# 有限样本下的简单谱估计
+# 简单的谱估计
 
-## 采样过程中的频域窗
+## 采样过程中的频谱交叠
 
 对一个连续信号 $x(t)$ ，它的 Fourier 变换是 $X_c(\omega) = \int_{-\infty}^{+\infty} x(t) e^{-j\omega t} \mathrm{d}t$ ；现在以 $T_s$ 的时间进行零阶采样，得到 $x_n = x(nT_s)$ ，并以一个 Riemann 和来代替 $X_c(\omega)$ 的积分表示：
 $$
@@ -40,7 +40,7 @@ $$
 $$
 这会导致采样后噪声的方差被这种“混叠现象”增强。通过在**采样前**施加一个单边带宽小于 $\omega_s/2$ 的频窗进行低通滤波，可以抑制 $|n|>0$ 时的 $X_c(\omega - n\omega_s)$ ；尽管上式中的求和是从 $-\infty$ 到 $+\infty$ ，但只要滤波器幅频响应在远处具有 $o[(n\omega_s)^{-1}]$ 的衰减速度，最终的求和就是收敛的
 
-## 有限样本下的周期延拓
+## 有限样本下直接估计的误差
 
 然而实际中，$X(\omega)$ 也是不可获得的，这是因为采样序标 $n$ 总是有限的，不可能从 $-\infty$ 到 $+\infty$ ；假定能实际获得到的 $n$ 是从 $0$ 到 $N-1$ ，那么利用偶对称性，可用的估计值是
 
@@ -57,10 +57,33 @@ $$
 $$
 D_N(\omega) = \sum_{n=-(N-1)}^{N-1} e^{-j\omega nT_s} = \frac{e^{j\omega NT_s} - e^{-j\omega (N-1)T_s}}{1 - e^{-j\omega T_s}} = \frac{\sin \left[(N+1/2)\omega T_s\right]}{\sin(\omega T_s/2)}
 $$
-这样的 $D_N$ 被称为 **Dirichlet 核** ，于是利用 Fourier 变换的乘积-卷积性质得到
+___
+
+矩形窗的 Fourier 变换 $D_N$ 被称为 **Dirichlet 核** ，它的周期为 $\omega_s$ ；随着 $N$ 增大它成为一个密度集中在 $k\omega_s$ 附近的函数。以零附近为例，当 $N$ 较大时：
+
+- 主极值 $D_N(0) = 2N+1$ 
+- 主极值周围的第一个零点位于 $|\omega| = \omega_s/(2N+1)$ ，因而主瓣宽度为 $\omega_s/(N+1/2)$ 
+- 除主瓣之外还有旁瓣，第一个次极值接近 $D_N(3\omega_s/(2N+1)) \approx -(2N+1)/3\pi$ ，第二个次极值接近 $D_N(5\omega_s/(2N+1)) \approx (2N+1)/5\pi$ . . .
+- 所有旁瓣的两个零点之间的宽度是 $\omega_s/(2N+1)$ 
+
+___
+
+现在利用 Fourier 变换的乘积-卷积性质得到
 $$
-\hat{X}(\omega) = \frac{T_s}{2\pi} \left[ X(\omega) \ast D_N(\omega) \right]
+\hat{X}(\omega) = \frac{T_s}{2\pi} \left[ X(\omega) \ast D_N(\omega) \right] = \frac{T_s}{2\pi} \int_0^{\omega_s} X(\nu) D_N(\omega - \nu) \mathrm{d}\nu
 $$
 
+利用 Dirichlet 核的性质，该式也可以继续近似写为 Riemann 和的形式。如果记 $\Delta \nu = \omega_s / (2N+1)$ ，那么这只需要将 $\mathrm{d}\nu$ 用 $\Delta \nu/2$ 来代替即可
+$$
+\begin{aligned}
+\hat{X}(\omega) &\approx \frac{T_s}{2\pi} \left\{ X(\omega) D_N(0) \Delta \nu + \left[ X\left(\omega - 3\Delta\nu \right) D_N\left( 3\Delta\nu \right) + X\left(\omega + 3\Delta\nu \right) D_N\left( -3\Delta\nu \right) \right]\frac{\Delta \nu}{2} + \cdots \right\} \\[8pt]
+&= X(\omega) - \frac{1}{6\pi}\left[ X\left(\omega - 3\Delta\nu \right) + X\left(\omega + 3\Delta\nu \right) \right] + \frac{1}{10\pi}\left[ X\left(\omega - 5\Delta\nu \right) + X\left(\omega + 5\Delta\nu \right) \right] + \cdots
+\end{aligned}
+$$
+因而有限样本估计带来的问题就是使得 $\omega$ 附近一些边带内的频谱发生交叠，从而使得 $\hat{X}(\omega)$ 对 $X(\omega)$ 的逼近存在比较明显的误差。尽管随着 $N$ 增大，$\Delta \nu$ 不断减小，这种误差也将随之减小，因为此时旁瓣和主瓣的距离将很近，$\hat{X}(\omega) \approx X(\omega)[1 + (-1/3 + 1/5 + \cdots)/2\pi]$ ，这个求和在量级上与交错调和级数一致，因而是收敛的
 
 # 随机信号的谱估计
+
+## 直接方法
+
+## 间接方法
